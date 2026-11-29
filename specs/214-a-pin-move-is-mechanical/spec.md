@@ -26,8 +26,9 @@ extends:
   - { spec: "005-coupling-gate", unit: "crates/spec-spine-cli/tests/couple.rs", nature: additive }
   # The new public functions, beside 027's.
   - { spec: "057-the-docs-name-what-adopters-derived", unit: "docs/api.md", nature: additive }
+  # The re-exports of the new functions, beside 027's.
+  - { spec: "005-coupling-gate", unit: "crates/spec-spine-core/src/lib.rs", nature: additive }
 references:
-  - { unit: { kind: file, path: "crates/spec-spine-core/src/lib.rs" }, role: "re-exports the new functions" }
   - { unit: { kind: file, path: "rust-toolchain.toml" }, role: "a pin file of this repository" }
   - { unit: { kind: file, path: "spec-spine.toml" }, role: "a pin file of this repository" }
   - { unit: { kind: file, path: "supply-chain/config.toml" }, role: "a pin file of this repository" }

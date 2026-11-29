@@ -21,6 +21,10 @@
         "source": "spec-edge"
       },
       {
+        "path": "crates/spec-spine-core/src/lib.rs",
+        "source": "spec-edge"
+      },
+      {
         "path": "docs/api.md",
         "source": "spec-edge"
       }
@@ -68,6 +72,19 @@
       {
         "locations": [
           {
+            "file": "crates/spec-spine-core/src/lib.rs"
+          }
+        ],
+        "ownership": true,
+        "sourceField": "extends",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/lib.rs"
+        }
+      },
+      {
+        "locations": [
+          {
             "file": "docs/api.md"
           }
         ],
@@ -76,19 +93,6 @@
         "unit": {
           "kind": "file",
           "path": "docs/api.md"
-        }
-      },
-      {
-        "locations": [
-          {
-            "file": "crates/spec-spine-core/src/lib.rs"
-          }
-        ],
-        "ownership": false,
-        "sourceField": "references",
-        "unit": {
-          "kind": "file",
-          "path": "crates/spec-spine-core/src/lib.rs"
         }
       },
       {
@@ -135,5 +139,5 @@
     "specStatus": "draft"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "bb5b737e68195ce36fc617d6649da954d56fca0251d66c8c18929948d9224428"
+  "shardHash": "df444b08f06a8deac6846ab3d40761cc1721ae6452bd8089612f6626be7b929b"
 }
