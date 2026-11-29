@@ -17,6 +17,16 @@
 //! - `.github/workflows/*.yml` (GitHub Actions): the `@ref` of a `uses:` action
 //!   reference, same `owner/action` (`workflow_dependency_only_change`).
 //!
+//! Spec 214 adds three pin files, on the same terms. Each carries one pin
+//! whose move is a version move and nothing else:
+//!
+//! - `rust-toolchain.toml`: `[toolchain] channel`
+//!   (`toolchain_channel_only_change`).
+//! - `spec-spine.toml`: `[meta] required_version`
+//!   (`engine_pin_only_change`).
+//! - `supply-chain/config.toml` (cargo-vet): the `version` of an existing
+//!   exemption, criteria unchanged (`vet_exemption_versions_only_change`).
+//!
 //! Anything else (a new or removed dependency, a `scripts` / `run:` / `with:`
 //! edit, a spec-metadata edit, a feature-flag change, an added step or table,
 //! a non-parseable document) refuses the auto-waiver, fail-closed.
@@ -73,6 +83,12 @@ pub fn dependency_only_waiver(files: &[FileContents]) -> Option<Waiver> {
             cargo_dependency_only_change(base, head)
         } else if is_workflow_yaml(&f.path) {
             workflow_dependency_only_change(base, head)
+        } else if is_rust_toolchain(&f.path) {
+            toolchain_channel_only_change(base, head)
+        } else if is_engine_config(&f.path) {
+            engine_pin_only_change(base, head)
+        } else if is_vet_config(&f.path) {
+            vet_exemption_versions_only_change(base, head)
         } else {
             false // not a recognized dependency manifest
         };
@@ -84,7 +100,8 @@ pub fn dependency_only_waiver(files: &[FileContents]) -> Option<Waiver> {
         reason: format!(
             "dependency-only diff (mechanical auto-waiver): version pins only, \
              across {} manifest file(s) (package.json / Cargo.toml dependency \
-             tables, workflow `uses:` action refs)",
+             tables, workflow `uses:` action refs, the toolchain channel, the \
+             engine pin, cargo-vet exemption versions)",
             files.len()
         ),
     })
@@ -92,7 +109,12 @@ pub fn dependency_only_waiver(files: &[FileContents]) -> Option<Waiver> {
 
 /// `path` is a manifest class the mechanical auto-waiver understands.
 pub fn is_dependency_manifest(path: &str) -> bool {
-    is_package_json(path) || is_cargo_toml(path) || is_workflow_yaml(path)
+    is_package_json(path)
+        || is_cargo_toml(path)
+        || is_workflow_yaml(path)
+        || is_rust_toolchain(path)
+        || is_engine_config(path)
+        || is_vet_config(path)
 }
 
 // ===== npm: package.json =====
@@ -337,6 +359,120 @@ fn uses_ref_only_differs(base: &YamlValue, head: &YamlValue) -> bool {
         (Some((ba, _)), Some((ha, _))) => !ba.is_empty() && ba == ha,
         (None, None) => b == h, // both unpinned / local; must be identical
         _ => false,             // a pin added or removed
+    }
+}
+
+// ===== pin files (spec 214) =====
+
+/// `path` names a `rust-toolchain.toml` (any directory). The legacy
+/// extensionless `rust-toolchain` file is not recognized: it is not TOML in
+/// its common form, and a file this cannot parse is never waived.
+pub fn is_rust_toolchain(path: &str) -> bool {
+    path == "rust-toolchain.toml" || path.ends_with("/rust-toolchain.toml")
+}
+
+/// `path` names the engine's own configuration file (any directory).
+pub fn is_engine_config(path: &str) -> bool {
+    path == "spec-spine.toml" || path.ends_with("/spec-spine.toml")
+}
+
+/// `path` names a cargo-vet configuration under its default store directory.
+/// `imports.lock` and `audits.toml` are deliberately not recognized (spec 214
+/// D-2): each holds trust statements, and nothing here can tell a refreshed
+/// record from an authored one.
+pub fn is_vet_config(path: &str) -> bool {
+    path == "supply-chain/config.toml" || path.ends_with("/supply-chain/config.toml")
+}
+
+/// True iff the two documents are equal everywhere except
+/// `[toolchain] channel`, a string on both sides. A component, target or
+/// profile edit, or a channel added or removed, refuses.
+pub fn toolchain_channel_only_change(base: &str, head: &str) -> bool {
+    toml_eq_except_pins(base, head, &|path| path == ["toolchain", "channel"])
+}
+
+/// True iff the two documents are equal everywhere except
+/// `[meta] required_version`, a string on both sides. Every other key of the
+/// configuration decides what the gate governs, so every other edit refuses,
+/// and so does a pin added or removed.
+pub fn engine_pin_only_change(base: &str, head: &str) -> bool {
+    toml_eq_except_pins(base, head, &|path| path == ["meta", "required_version"])
+}
+
+/// True iff the two documents are equal everywhere except the `version` of
+/// exemptions that exist on both sides: the same crates, the same number of
+/// entries per crate in the same order, and every other field (`criteria`,
+/// `suggest`, `notes`) unchanged. An exemption added or removed, a criteria
+/// change, and any edit to an import, a policy or the `[cargo-vet]` table
+/// refuse.
+pub fn vet_exemption_versions_only_change(base: &str, head: &str) -> bool {
+    toml_eq_except_pins(base, head, &|path| {
+        matches!(path, ["exemptions", _, ARRAY_ITEM, "version"])
+    })
+}
+
+/// The path segment standing for "any element" of a TOML array.
+const ARRAY_ITEM: &str = "[]";
+
+/// Parse both sides as TOML table documents and compare them structurally,
+/// letting only the string values at paths `is_pin` accepts differ.
+/// Fail-closed on a parse error or a non-table document. A formatting-only or
+/// comment-only change is `true`: it alters no governed fact.
+fn toml_eq_except_pins(base: &str, head: &str, is_pin: &dyn Fn(&[&str]) -> bool) -> bool {
+    let (Ok(base), Ok(head)) = (
+        toml::from_str::<toml::Value>(base),
+        toml::from_str::<toml::Value>(head),
+    ) else {
+        return false;
+    };
+    if !matches!(
+        (&base, &head),
+        (toml::Value::Table(_), toml::Value::Table(_))
+    ) {
+        return false;
+    }
+    toml_value_eq_except_pins(&base, &head, &mut Vec::new(), is_pin)
+}
+
+fn toml_value_eq_except_pins<'a>(
+    base: &'a toml::Value,
+    head: &toml::Value,
+    path: &mut Vec<&'a str>,
+    is_pin: &dyn Fn(&[&str]) -> bool,
+) -> bool {
+    use toml::Value::{Array, Table};
+    match (base, head) {
+        (Table(b), Table(h)) => {
+            if b.len() != h.len() {
+                return false; // a key added or removed
+            }
+            for (key, bv) in b {
+                let Some(hv) = h.get(key) else {
+                    return false;
+                };
+                path.push(key.as_str());
+                let ok = toml_value_eq_except_pins(bv, hv, path, is_pin);
+                path.pop();
+                if !ok {
+                    return false;
+                }
+            }
+            true
+        }
+        (Array(b), Array(h)) => {
+            if b.len() != h.len() {
+                return false; // an element added or removed
+            }
+            path.push(ARRAY_ITEM);
+            let ok = b
+                .iter()
+                .zip(h)
+                .all(|(bv, hv)| toml_value_eq_except_pins(bv, hv, path, is_pin));
+            path.pop();
+            ok
+        }
+        // A pin may differ, and only string to string.
+        (b, h) => b == h || (is_pin(path) && b.is_str() && h.is_str()),
     }
 }
 
@@ -705,6 +841,257 @@ jobs:
     #[test]
     fn workflow_unparseable_is_not() {
         assert!(!workflow_dependency_only_change(WF, "key: [unbalanced"));
+    }
+
+    // ===== spec 214: pin files =====
+
+    const TOOLCHAIN: &str =
+        "[toolchain]\nchannel = \"1.92.0\"\ncomponents = [\"rustfmt\", \"clippy\"]\n";
+
+    #[test]
+    fn toolchain_channel_move_is_pin_only() {
+        let head = TOOLCHAIN.replace("1.92.0", "1.100.1");
+        assert!(toolchain_channel_only_change(TOOLCHAIN, &head));
+        assert!(toolchain_channel_only_change(TOOLCHAIN, TOOLCHAIN));
+        // A comment is not a governed fact.
+        let commented = format!("# pinned\n{head}");
+        assert!(toolchain_channel_only_change(TOOLCHAIN, &commented));
+    }
+
+    #[test]
+    fn toolchain_other_edits_are_not() {
+        for (what, head) in [
+            (
+                "a component added",
+                TOOLCHAIN.replace("\"clippy\"", "\"clippy\", \"miri\""),
+            ),
+            ("a component changed", TOOLCHAIN.replace("clippy", "miri")),
+            (
+                "a target added",
+                format!("{TOOLCHAIN}targets = [\"wasm32-unknown-unknown\"]\n"),
+            ),
+            (
+                "a profile added",
+                format!("{TOOLCHAIN}profile = \"minimal\"\n"),
+            ),
+            (
+                "the channel removed",
+                TOOLCHAIN.replace("channel = \"1.92.0\"\n", ""),
+            ),
+            (
+                "a channel that is not a string",
+                TOOLCHAIN.replace("\"1.92.0\"", "1"),
+            ),
+            ("an unparseable document", "[toolchain\n".to_string()),
+        ] {
+            assert!(!toolchain_channel_only_change(TOOLCHAIN, &head), "{what}");
+        }
+        // A channel introduced where there was none is not a move.
+        assert!(!toolchain_channel_only_change(
+            "[toolchain]\ncomponents = []\n",
+            "[toolchain]\ncomponents = []\nchannel = \"1.92.0\"\n"
+        ));
+    }
+
+    const ENGINE: &str = "[meta]\nrequired_version = \"=0.32.0\"\n\n[coupling]\nrequire_ownership = true\nbypass_prefixes = [\"**/README.md\"]\n";
+
+    #[test]
+    fn engine_pin_move_is_pin_only() {
+        assert!(engine_pin_only_change(
+            ENGINE,
+            &ENGINE.replace("=0.32.0", "=0.33.0")
+        ));
+        assert!(engine_pin_only_change(ENGINE, ENGINE));
+    }
+
+    #[test]
+    fn engine_config_other_edits_are_not() {
+        for (what, head) in [
+            (
+                "the ratchet turned off",
+                ENGINE.replace("require_ownership = true", "require_ownership = false"),
+            ),
+            (
+                "a bypass added",
+                ENGINE.replace("[\"**/README.md\"]", "[\"**/README.md\", \"src/\"]"),
+            ),
+            (
+                "a bypass changed",
+                ENGINE.replace("**/README.md", "**/*.rs"),
+            ),
+            (
+                "the pin removed",
+                ENGINE.replace("required_version = \"=0.32.0\"\n", ""),
+            ),
+            (
+                "a key added",
+                format!("{ENGINE}auto_waive_dependency_only = true\n"),
+            ),
+            (
+                "a pin move with another edit",
+                ENGINE
+                    .replace("=0.32.0", "=0.33.0")
+                    .replace("true", "false"),
+            ),
+        ] {
+            assert!(!engine_pin_only_change(ENGINE, &head), "{what}");
+        }
+        // A pin introduced where there was none is not a move.
+        assert!(!engine_pin_only_change(
+            "[coupling]\n",
+            "[meta]\nrequired_version = \"=0.32.0\"\n[coupling]\n"
+        ));
+    }
+
+    const VET: &str = r#"[cargo-vet]
+version = "0.10"
+
+[imports.mozilla]
+url = "https://example.invalid/mozilla/audits.toml"
+
+[policy.own-crate]
+audit-as-crates-io = false
+
+[[exemptions.clap]]
+version = "4.6.7"
+criteria = "safe-to-deploy"
+
+[[exemptions.syn]]
+version = "2.0.100"
+criteria = "safe-to-deploy"
+
+[[exemptions.syn]]
+version = "3.0.4"
+criteria = "safe-to-run"
+"#;
+
+    #[test]
+    fn vet_exemption_version_move_is_pin_only() {
+        let head = VET.replace("4.6.7", "4.6.9").replace("3.0.4", "3.0.10");
+        assert!(vet_exemption_versions_only_change(VET, &head));
+        assert!(vet_exemption_versions_only_change(VET, VET));
+    }
+
+    #[test]
+    fn vet_other_edits_are_not() {
+        let added = format!(
+            "{VET}\n[[exemptions.quote]]\nversion = \"1.0.47\"\ncriteria = \"safe-to-deploy\"\n"
+        );
+        let second = format!(
+            "{VET}\n[[exemptions.clap]]\nversion = \"5.0.0\"\ncriteria = \"safe-to-deploy\"\n"
+        );
+        for (what, head) in [
+            ("an exemption for a new crate", added),
+            ("a second exemption for a crate", second),
+            (
+                "an exemption removed",
+                VET.replace(
+                    "[[exemptions.clap]]\nversion = \"4.6.7\"\ncriteria = \"safe-to-deploy\"\n",
+                    "",
+                ),
+            ),
+            (
+                "criteria raised",
+                VET.replace(
+                    "criteria = \"safe-to-run\"",
+                    "criteria = \"safe-to-deploy\"",
+                ),
+            ),
+            (
+                "criteria changed with a version",
+                VET.replace("3.0.4", "3.0.10")
+                    .replace("safe-to-run", "safe-to-deploy"),
+            ),
+            (
+                "an import url changed",
+                VET.replace("example.invalid/mozilla", "example.invalid/other"),
+            ),
+            (
+                "an import added",
+                VET.replace(
+                    "[policy.own-crate]",
+                    "[imports.x]\nurl = \"https://example.invalid/x\"\n\n[policy.own-crate]",
+                ),
+            ),
+            (
+                "a policy changed",
+                VET.replace("audit-as-crates-io = false", "audit-as-crates-io = true"),
+            ),
+            (
+                "the cargo-vet version changed",
+                VET.replace("\"0.10\"", "\"0.11\""),
+            ),
+            (
+                "a field added to an exemption",
+                VET.replace(
+                    "criteria = \"safe-to-run\"",
+                    "criteria = \"safe-to-run\"\nsuggest = false",
+                ),
+            ),
+        ] {
+            assert!(!vet_exemption_versions_only_change(VET, &head), "{what}");
+        }
+    }
+
+    #[test]
+    fn pin_file_path_shapes() {
+        assert!(is_rust_toolchain("rust-toolchain.toml"));
+        assert!(is_rust_toolchain("tools/rust-toolchain.toml"));
+        assert!(!is_rust_toolchain("rust-toolchain"));
+        assert!(!is_rust_toolchain("my-rust-toolchain.toml"));
+
+        assert!(is_engine_config("spec-spine.toml"));
+        assert!(is_engine_config("sub/spec-spine.toml"));
+        assert!(!is_engine_config("not-spec-spine.toml"));
+
+        assert!(is_vet_config("supply-chain/config.toml"));
+        assert!(is_vet_config("sub/supply-chain/config.toml"));
+        assert!(!is_vet_config("supply-chain/imports.lock"));
+        assert!(!is_vet_config("supply-chain/audits.toml"));
+        assert!(!is_vet_config("config.toml"));
+        assert!(!is_vet_config("my-supply-chain/config.toml"));
+
+        for p in [
+            "rust-toolchain.toml",
+            "spec-spine.toml",
+            "supply-chain/config.toml",
+        ] {
+            assert!(is_dependency_manifest(p), "{p}");
+        }
+        assert!(!is_dependency_manifest("supply-chain/imports.lock"));
+    }
+
+    #[test]
+    fn waiver_mixes_pin_files_with_manifests() {
+        let cargo = fc(
+            "Cargo.toml",
+            "[dependencies]\nclap = \"4.6.7\"\n",
+            "[dependencies]\nclap = \"4.6.9\"\n",
+        );
+        let vet = fc(
+            "supply-chain/config.toml",
+            VET,
+            &VET.replace("4.6.7", "4.6.9"),
+        );
+        let toolchain = fc(
+            "rust-toolchain.toml",
+            TOOLCHAIN,
+            &TOOLCHAIN.replace("1.92.0", "1.100.1"),
+        );
+        let engine = fc(
+            "spec-spine.toml",
+            ENGINE,
+            &ENGINE.replace("=0.32.0", "=0.33.0"),
+        );
+        let all = [cargo.clone(), vet, toolchain, engine];
+        assert!(dependency_only_waiver(&all).is_some());
+
+        // One pin file with one other edit sinks the whole waiver.
+        let bad = fc("spec-spine.toml", ENGINE, &ENGINE.replace("true", "false"));
+        assert!(dependency_only_waiver(&[cargo.clone(), bad]).is_none());
+        // The imported-audit record is not a pin file.
+        let imports = fc("supply-chain/imports.lock", "a = 1\n", "a = 2\n");
+        assert!(dependency_only_waiver(&[cargo, imports]).is_none());
     }
 
     // ===== dispatch =====

@@ -500,7 +500,8 @@ fn try_dependency_only_waiver(
         .collect();
     // Cheap pre-filter before any git spawn: the waiver can only ever apply
     // when every non-bypassed path is a recognized dependency manifest
-    // (package.json / Cargo.toml / workflow YAML).
+    // (package.json / Cargo.toml / workflow YAML) or one of spec 214's pin
+    // files (rust-toolchain.toml / spec-spine.toml / the cargo-vet config).
     if candidates.is_empty()
         || !candidates
             .iter()

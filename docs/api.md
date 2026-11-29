@@ -157,10 +157,17 @@ pub fn couple_with_prior_waived(cfg: &Config, registry: &Registry, index: &Codeb
 // per manifest class; is_dependency_manifest is the CLI pre-filter predicate:
 pub struct FileContents { pub path: String, pub base: String, pub head: String }
 pub fn dependency_only_waiver(files: &[FileContents]) -> Option<Waiver>;
-pub fn is_dependency_manifest(path: &str) -> bool;      // package.json | Cargo.toml | workflow yaml
+pub fn is_dependency_manifest(path: &str) -> bool;      // package.json | Cargo.toml | workflow yaml | a pin file
 pub fn dependency_only_change(base: &str, head: &str) -> bool;           // package.json text
 pub fn cargo_dependency_only_change(base: &str, head: &str) -> bool;     // Cargo.toml text
 pub fn workflow_dependency_only_change(base: &str, head: &str) -> bool;  // workflow yaml text
+// Spec 214's pin files: one pin each, and every other edit refuses.
+pub fn toolchain_channel_only_change(base: &str, head: &str) -> bool;       // rust-toolchain.toml: [toolchain] channel
+pub fn engine_pin_only_change(base: &str, head: &str) -> bool;              // spec-spine.toml: [meta] required_version
+pub fn vet_exemption_versions_only_change(base: &str, head: &str) -> bool;  // supply-chain/config.toml: an existing exemption's version
+pub fn is_rust_toolchain(path: &str) -> bool;
+pub fn is_engine_config(path: &str) -> bool;
+pub fn is_vet_config(path: &str) -> bool;
 pub fn is_package_json(path: &str) -> bool;
 pub fn is_cargo_toml(path: &str) -> bool;
 pub fn is_workflow_yaml(path: &str) -> bool;

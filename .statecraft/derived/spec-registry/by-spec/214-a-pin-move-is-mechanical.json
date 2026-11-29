@@ -1,0 +1,121 @@
+{
+  "record": {
+    "amends": [
+      "027-cargo-workflow-dependency-waiver"
+    ],
+    "amendsSections": [
+      "3"
+    ],
+    "created": "2026-11-29",
+    "declaresAcceptance": true,
+    "dependsOn": [
+      "005-coupling-gate",
+      "027-cargo-workflow-dependency-waiver"
+    ],
+    "extends": [
+      {
+        "nature": "additive",
+        "spec": "005-coupling-gate",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/dep_only.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "005-coupling-gate",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-cli/src/cmd_couple.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "005-coupling-gate",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-cli/tests/couple.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "057-the-docs-name-what-adopters-derived",
+        "unit": {
+          "kind": "file",
+          "path": "docs/api.md"
+        }
+      }
+    ],
+    "id": "214-a-pin-move-is-mechanical",
+    "implementation": "complete",
+    "kind": "tooling",
+    "owner": "The spec-spine Authors",
+    "references": [
+      {
+        "role": "re-exports the new functions",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/lib.rs"
+        }
+      },
+      {
+        "role": "a pin file of this repository",
+        "unit": {
+          "kind": "file",
+          "path": "rust-toolchain.toml"
+        }
+      },
+      {
+        "role": "a pin file of this repository",
+        "unit": {
+          "kind": "file",
+          "path": "spec-spine.toml"
+        }
+      },
+      {
+        "role": "a pin file of this repository",
+        "unit": {
+          "kind": "file",
+          "path": "supply-chain/config.toml"
+        }
+      }
+    ],
+    "risk": "high",
+    "sectionDigests": {
+      "1-purpose": "a575c3f0b18e18183806bde896b10a78bba55a1c2844666c9e6749cee252be68",
+      "2-territory": "1b3061b12edaf5796b29e6b1d905578b110d4a1abd5ef519934caa4a1315a26f",
+      "214-a-pin-move-is-mechanical": "ce47f7eb3c0bd571f54ade87b779c0dec2f1f8a5eb3d9840c81fd6a487509dd4",
+      "3-1-rust-toolchain-toml-the-channel": "e45d687fc9c4bcbec87da084c6e1d608b922189c28878f1b8f14e813022b4052",
+      "3-2-spec-spine-toml-the-engine-pin": "219135522dbbee4be9e3bd8243135c834b3515f51af18c60b8b7d41bdef248b4",
+      "3-3-supply-chain-config-toml-exemption-versions": "558e277a80b4f953f378a0b79aa3a9b9920af96c8bcfac87b040ee5efef27e42",
+      "3-4-the-whole-diff-rule-is-unchanged-amends-027-3-4": "0e1789a2ee7799f606062799f9c8971156b540c072eddfd89e57f994944f8540",
+      "3-5-config-freshness-and-report-shape-amends-027-3-5": "b9ecc00d8c50fce32ae42541d2acb6fe8e0ec0bc7a4f4e020c215a12c0e2b64c",
+      "3-6-tests": "5dfa18d48d3ba0a95c40b1c5cb53f179d5db897da348eec1a62ab56da583a313",
+      "3-behavior": "e95bdadd94d92442db5489939bbca165372a1b33431016a3bf281c4148c4e3de",
+      "4-out-of-scope": "e2c13662ba90b5049c6d52bc6b50bebcd014a22fbb5feb6cee81b2d0f676208d",
+      "5-resolved-decisions": "8fe897c8d3c30d129536c02679a5c6506c134ba1c97c836a0b1bb4bec141d1b6",
+      "verification": "8abd5fc48822b7b61be1c2630c11547b85d05ec87d84b208097e8baffd342991"
+    },
+    "sectionHeadings": [
+      "214: A pin move is mechanical",
+      "1. Purpose",
+      "2. Territory",
+      "3. Behavior",
+      "3.1 `rust-toolchain.toml`: the channel",
+      "3.2 `spec-spine.toml`: the engine pin",
+      "3.3 `supply-chain/config.toml`: exemption versions",
+      "3.4 The whole-diff rule is unchanged (amends 027 3.4)",
+      "3.5 Config, freshness and report shape (amends 027 3.5)",
+      "3.6 Tests",
+      "4. Out of scope",
+      "5. Resolved decisions",
+      "Verification"
+    ],
+    "specPath": "specs/214-a-pin-move-is-mechanical/spec.md",
+    "status": "draft",
+    "summary": "The mechanical auto-waiver clears a change whose every path is a dependency version move in `package.json`, `Cargo.toml` or a workflow. Three other files carry a pin whose move is the same kind of change and is refused today whenever a spec owns the file: `rust-toolchain.toml` (the channel), `spec-spine.toml` (`[meta] required_version`) and cargo-vet's `supply-chain/config.toml` (the version of an existing exemption). This spec adds a fail-closed checker for each. A pin move in one of them, alone or beside the existing classes, self-clears under the existing opt-in flag; every other edit to the same file still refuses.\n",
+    "title": "A pin move is mechanical: the toolchain, the engine pin and vet exemption versions self-clear"
+  },
+  "shardHash": "bb5b737e68195ce36fc617d6649da954d56fca0251d66c8c18929948d9224428",
+  "specVersion": "1.11.0"
+}
