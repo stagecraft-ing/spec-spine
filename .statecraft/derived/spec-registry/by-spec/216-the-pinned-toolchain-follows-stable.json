@@ -5,12 +5,6 @@
     "dependsOn": [
       "135-the-toolchain-floor-and-dependencies-are-checked"
     ],
-    "establishes": [
-      {
-        "kind": "file",
-        "path": "rust-toolchain.toml"
-      }
-    ],
     "extends": [
       {
         "nature": "additive",
@@ -35,14 +29,6 @@
           "kind": "file",
           "path": "CLAUDE.md"
         }
-      },
-      {
-        "nature": "additive",
-        "spec": "105-governed-scope-is-enabled-here",
-        "unit": {
-          "kind": "file",
-          "path": "spec-spine.toml"
-        }
       }
     ],
     "id": "216-the-pinned-toolchain-follows-stable",
@@ -50,6 +36,13 @@
     "kind": "tooling",
     "owner": "The spec-spine Authors",
     "references": [
+      {
+        "role": "the pin this spec states the rule for",
+        "unit": {
+          "kind": "file",
+          "path": "rust-toolchain.toml"
+        }
+      },
       {
         "role": "declares the floor, which does not move",
         "unit": {
@@ -61,16 +54,15 @@
     "risk": "low",
     "sectionDigests": {
       "1-purpose": "190d64bff112acc4e55db05a2fb2443fffd212102182d5352ca01e9d6da1f17f",
-      "2-territory": "9bf6d0dce1872e4fcdb529177b163560c9bb800047492eba60b90346027e8381",
-      "216-the-pinned-toolchain-follows-the-newest-stable-release": "07f2c99b507aebb1ec98ffedbb1cf19f633ca165ea8865add81e11fb6f85c276",
+      "2-territory": "de9aa96f627aa9feeeb9eaecabe06665ab026a9432f6c8da74bcb164af80f8a6",
+      "216-the-pinned-toolchain-follows-the-newest-stable-release": "d9d23d94d5c2b3992f4c28da0380b554eb80493de4d0c59c2fe2fddd69502c2d",
       "3-1-the-pin-is-exact-and-follows-stable": "40749dd953ad0b5cc9a601de5c502af1ae658f28a777d8459d005e7004bef484",
       "3-2-the-floor-does-not-move-with-the-pin": "8f9e9914254527aa70019f3366b261484c769e8fe2bc2b6749fc595892e7680a",
       "3-3-the-move-to-1-100-1": "d0784c64961fd9ba8f349cbf6a370c58deb9fffef9ee09ab3ff642edaee7db52",
-      "3-4-the-pin-file-is-hashed-and-governed": "bc7504c3a69932edceb8cfdc59c3df5af374b02b5e02d9dfb293973e27eeeb45",
-      "3-behavior": "fba6413751ac0b0d4673d5eccc43c3a1fea9025f6225746b75ba7af6c57a3656",
+      "3-behavior": "45e8531e2136ec37f3dab81c3d083ea69a06bf79f4892ae2adde188126873a64",
       "4-out-of-scope": "3f1c7976420e87136222f7817c7b4d771eceed2cbb394c705557c7044b389851",
-      "5-resolved-decisions": "d286621f9716593d96ccd370daa5c2f4baebc629bb8d6ca1b92fb42d333b296b",
-      "verification": "b274bf78aca185f6ec6e59224635c70c2495a62c4fdc8336bc8a8037f94dbd2c"
+      "5-resolved-decisions": "0324bd7973f589ba97b78e81b923393ba2fb38df7b40ac9521182a72629064ad",
+      "verification": "e1268b40c461c05fe90e56019f750cbaff6080a29cd5d82b92dbb2aec7432705"
     },
     "sectionHeadings": [
       "216: The pinned toolchain follows the newest stable release",
@@ -80,16 +72,15 @@
       "3.1 The pin is exact and follows stable",
       "3.2 The floor does not move with the pin",
       "3.3 The move to 1.100.1",
-      "3.4 The pin file is hashed and governed",
       "4. Out of scope",
       "5. Resolved decisions",
       "Verification"
     ],
     "specPath": "specs/216-the-pinned-toolchain-follows-stable/spec.md",
     "status": "draft",
-    "summary": "`rust-toolchain.toml` pinned 1.92.0 while stable reached 1.100.1, and no spec owned the file or said when the pin moves. This spec claims it, moves the channel to 1.100.1, and states the rule: the pin is an exact stable release and follows the newest one; the floor adopters build with (`rust-version`, spec 135) is a separate promise and does not move with it. Two findings the newer clippy raises are fixed with no behavior change. The acceptance asserts the pin's form and that the documents agree with it, not the version.\n",
+    "summary": "`rust-toolchain.toml` pinned 1.92.0 while stable reached 1.100.1, and no spec said when the pin moves. This spec moves the channel to 1.100.1 and states the rule: the pin is an exact stable release and follows the newest one; the floor adopters build with (`rust-version`, spec 135) is a separate promise and does not move with it. Two findings the newer clippy raises are fixed with no behavior change. The acceptance asserts the pin's form and that the documents agree with it, not the version.\n",
     "title": "The pinned toolchain follows the newest stable release"
   },
-  "shardHash": "dbc94ce531315ab260bb40a261901486a8dc2c920d5762655a2ee56da8291ab3",
+  "shardHash": "b197ae06eb100d634d327ad396d9e29f59be932f369729cdf2b089a190221c72",
   "specVersion": "1.11.0"
 }

@@ -148,8 +148,6 @@ extra_hashed_inputs = [
   ".cargo/audit.toml",
   "supply-chain/*.toml",
   "supply-chain/imports.lock",
-  # Spec 216: the pinned compiler. Claimed, so L-008 requires it to be hashed.
-  "rust-toolchain.toml",
 ]
 # Spec 092 3.8: `.derived` is gone from this list, and not because the tree
 # stopped being excluded. This list matches path COMPONENTS, which cannot
@@ -273,6 +271,4 @@ governed_scope = [
   ".cargo/audit.toml",
   "supply-chain/*.toml",
   "supply-chain/imports.lock",
-  # Spec 216.
-  "rust-toolchain.toml",
 ]

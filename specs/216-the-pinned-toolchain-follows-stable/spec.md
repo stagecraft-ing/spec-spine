@@ -9,22 +9,19 @@ owner: "The spec-spine Authors"
 risk: low
 depends_on:
   - "135-the-toolchain-floor-and-dependencies-are-checked"
-establishes:
-  - "rust-toolchain.toml"
 extends:
   # 3.3: two findings the newer clippy raises, fixed without a behavior change.
   - { spec: "096-compaction-is-a-verb-not-a-session", unit: "crates/spec-spine-core/src/compact.rs", nature: additive }
   - { spec: "165-digest-guarded-edit-plans", unit: "crates/spec-spine-core/src/edit_plan.rs", nature: additive }
   # 3.2: the one sentence that names the channel.
   - { spec: "105-governed-scope-is-enabled-here", unit: "CLAUDE.md", nature: additive }
-  # 3.4: the pin file joins the hashed inputs and the governed scope.
-  - { spec: "105-governed-scope-is-enabled-here", unit: "spec-spine.toml", nature: additive }
 references:
+  - { unit: { kind: file, path: "rust-toolchain.toml" }, role: "the pin this spec states the rule for" }
   - { unit: { kind: file, path: "Cargo.toml" }, role: "declares the floor, which does not move" }
 summary: >
   `rust-toolchain.toml` pinned 1.92.0 while stable reached 1.100.1, and no
-  spec owned the file or said when the pin moves. This spec claims it, moves
-  the channel to 1.100.1, and states the rule: the pin is an exact stable
+  spec said when the pin moves. This spec moves the channel to 1.100.1 and
+  states the rule: the pin is an exact stable
   release and follows the newest one; the floor adopters build with
   (`rust-version`, spec 135) is a separate promise and does not move with
   it. Two findings the newer clippy raises are fixed with no behavior
@@ -48,9 +45,9 @@ here, and an upstream crate that needs a newer cargo cannot be built at all.
 
 ## 2. Territory
 
-- **`rust-toolchain.toml`**: claimed here; it had no owner.
+- **`rust-toolchain.toml`**: the channel and its comment. The file stays
+  unclaimed (D-3).
 - **`CLAUDE.md`**: the sentence naming the channel.
-- **`spec-spine.toml`**: one entry in each of two lists (3.4).
 - **`crates/spec-spine-core/src/compact.rs`**,
   **`crates/spec-spine-core/src/edit_plan.rs`**: one lint finding each.
 
@@ -86,12 +83,6 @@ floor. `fmt --check` reports nothing. cargo 1.100 also warns that
 `package.homepage` repeats `package.repository`; it is a warning, the field
 is published metadata, and it is left alone (section 4).
 
-### 3.4 The pin file is hashed and governed
-
-`rust-toolchain.toml` joins `[index] extra_hashed_inputs`, so a move restales
-the inputs record, and `[coverage] governed_scope`, so an unclaimed change to
-it is a `C-002` refusal. This spec's `establishes` is the claim.
-
 ## 4. Out of scope
 
 - Raising `rust-version`.
@@ -111,6 +102,13 @@ release, it is not below the floor, and `CLAUDE.md` names the same channel.
 **D-2 (2026-11-29): the owner directed the family to the newest stable
 toolchain** on 2026-11-29. This spec is that direction for this repository.
 
+**D-3 (2026-11-29): the pin file is not claimed here.** A claimed file must
+be a hashed input (L-008), and the hashed-input list lives in
+`spec-spine.toml`, a policy path the isolation guard refuses beside any
+other change. Claiming the file is therefore two further pull requests (the
+policy entry, then the claim), and they buy nothing this spec needs: the
+rule is stated, and its acceptance runs whenever the file changes.
+
 ## Verification
 
 ```verify:cli
@@ -120,8 +118,6 @@ grep -qE '^channel = "[0-9]+\.[0-9]+\.[0-9]+"$' rust-toolchain.toml
 sh -c 'pin=$(sed -n "s/^channel = \"\([0-9]*\)\.\([0-9]*\)\..*/\1 \2/p" rust-toolchain.toml); floor=$(sed -n "s/^rust-version = \"\([0-9]*\)\.\([0-9]*\).*/\1 \2/p" Cargo.toml); set -- $pin $floor; test "$1" -gt "$3" || { test "$1" -eq "$3" && test "$2" -ge "$4"; }'
 # 3.1: CLAUDE.md names the channel the file pins.
 sh -c 'grep -qF "(channel \`$(sed -n "s/^channel = \"\(.*\)\"$/\1/p" rust-toolchain.toml)\`)" CLAUDE.md'
-# 3.4: the pin file is a hashed input and in the governed scope.
-test "$(grep -c '^  "rust-toolchain.toml",$' spec-spine.toml)" = 2
 # 3.3: the workspace is clean under the pinned clippy.
 cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
