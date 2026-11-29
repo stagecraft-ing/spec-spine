@@ -77,7 +77,8 @@ version.
 # 3.1: the lock carries rustix 1.1.6 only.
 test "$(grep -c '^name = "rustix"$' Cargo.lock)" = 1
 grep -A1 '^name = "rustix"$' Cargo.lock | grep -qxF 'version = "1.1.6"'
-# 3.2: the exemption names the new version at the same criteria.
+# 3.2: the exemption names the new version at the same criteria, and replaces 1.1.4 rather than joining it.
+test "$(grep -c '^\[\[exemptions\.rustix\]\]$' supply-chain/config.toml)" = 1
 grep -A2 '^\[\[exemptions\.rustix\]\]$' supply-chain/config.toml | grep -qxF 'version = "1.1.6"'
 grep -A2 '^\[\[exemptions\.rustix\]\]$' supply-chain/config.toml | grep -qxF 'criteria = "safe-to-run"'
 ```
