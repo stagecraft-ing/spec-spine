@@ -1141,10 +1141,7 @@ fn scan_citations(
         // alone and the walk CONTINUES, so `spec 777/002` rewrites `002` and
         // leaves `777`. A list is a list of citations, not one citation whose
         // first member speaks for the rest.
-        loop {
-            let Some(ord) = ordinal_at(src, pos) else {
-                break;
-            };
+        while let Some(ord) = ordinal_at(src, pos) {
             if let Some(t) = by_ordinal.get(ord) {
                 hits.push((pos, pos + 3, t.ordinal.clone(), Form::Citation));
             }

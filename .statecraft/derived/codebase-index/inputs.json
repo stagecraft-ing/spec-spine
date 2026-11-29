@@ -112,7 +112,7 @@
       "contentHash": "430ad2aa44ddd3a7658a5f6a50951ab8433a8785ea0b698a032ebfd8bcf66eb2"
     },
     "CLAUDE.md": {
-      "contentHash": "9f078177cb797c0ecc815e3d35a8d7a11d4fe8a8a9615d8a2c6300baff580600"
+      "contentHash": "98101dab65e0ea766a6d8b6c0d7ab17763eb75a4a36fe366e951d9867b7afc31"
     },
     "Makefile": {
       "contentHash": "12bf1373a48a515817a961daa14994ad74479a23772c75ddd157937cacddf15e"
@@ -207,6 +207,9 @@
     "py/scripts/generate_wheels.py": {
       "contentHash": "402cb8e90619141b3fb8fdb7fcd4c33d0e0dc6c022d332c39c08e86db683a3c4"
     },
+    "rust-toolchain.toml": {
+      "contentHash": "5560bd76acf05826d8831aac8c16d2f52cc562ce5551ac4e26907571361a0e33"
+    },
     "scripts/acceptance-report.py": {
       "contentHash": "ae0c40e690afd41ae90a6bd7fb28abd3d6e0989e3b629d22afdc678bcb44dc9d"
     },
@@ -256,7 +259,7 @@
       "contentHash": "6646f8e04a534675c0e450deb5892aef4049852e6b53832fc47750e03e43d179"
     },
     "spec-spine.toml": {
-      "contentHash": "7ed06cb90cad65d9b9be9cbbe5b227799b78341ec1aaa387cda5ab6baf3a458c"
+      "contentHash": "563138148bd6f74c6113579ebfa5f642b16215d1a06ce9ea2f8fb71131e5118c"
     },
     "standards/spec/constitution.md": {
       "contentHash": "88f980bc94705c07851fdcb974c3fd0689fa431d46d9c708c707d2bf5eabbaca"
