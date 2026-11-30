@@ -383,6 +383,55 @@ pub fn lint(cfg: &Config, repo_root: &Path) -> Result<LintReport, Error> {
         }
     }
 
+    // L-019 (spec 217 §3.1): a live acceptance block that names the current
+    // value of one of the repository's pins. The command passes today and
+    // fails the day the pin moves, and the only repair the corpus allows is a
+    // new spec that carries the block. `info`: the lint names the cost, and an
+    // adopter decides when `--fail-on-info` makes it binding.
+    let pins = pinned_values(cfg, repo_root);
+    if !pins.is_empty() {
+        let mut entries: Vec<(&str, Status, &[String])> = registry
+            .specs
+            .iter()
+            .map(|s| (s.id.as_str(), s.status, s.amends_verification.as_slice()))
+            .collect();
+        entries.sort_by_key(|e| e.0);
+        let holders = crate::verify::holders_from(entries);
+        for spec in &registry.specs {
+            // A block another live spec holds is never run (spec 082 3.2), and
+            // a superseded or retired spec's acceptance is no longer the
+            // corpus's: neither can fail on a pin move.
+            if matches!(spec.status, Status::Superseded | Status::Retired)
+                || holders.contains_key(&spec.id)
+            {
+                continue;
+            }
+            let Ok(raw) = std::fs::read_to_string(repo_root.join(&spec.spec_path)) else {
+                continue;
+            };
+            let plan = crate::verify::plan_from_markdown(&spec.id, &raw);
+            for pin in &pins {
+                let n = plan
+                    .commands
+                    .iter()
+                    .filter(|c| names_version_literal(c, &pin.value))
+                    .count();
+                if n > 0 {
+                    violations.push(info(
+                        "L-019",
+                        format!(
+                            "spec '{}' acceptance names {} ('{}') as a literal in {n} command(s); \
+                             it fails when the pin moves, so read the value from {} and assert \
+                             agreement instead",
+                            spec.id, pin.what, pin.value, pin.source
+                        ),
+                        Some(spec.spec_path.clone()),
+                    ));
+                }
+            }
+        }
+    }
+
     // L-008 (spec 050): a claimed path that exists and that no content hash
     // covers. Its contents can be rewritten end to end with `index check` and
     // `compile --check` both reporting fresh, which is the sentence this
@@ -562,6 +611,124 @@ pub fn lint(cfg: &Config, repo_root: &Path) -> Result<LintReport, Error> {
     }
 
     Ok(LintReport { violations })
+}
+
+/// One pinned value of the repository and where it is stated (spec 217 §3.1).
+struct Pin {
+    what: &'static str,
+    source: &'static str,
+    value: String,
+}
+
+/// The pins `L-019` knows: the toolchain channel, the engine pin and the
+/// workspace's own version. A file that is absent or does not parse, a key
+/// that is missing and a value that is not a dotted number (`stable`) each
+/// contribute nothing: the lint is silent where there is no pin to move.
+fn pinned_values(cfg: &Config, repo_root: &Path) -> Vec<Pin> {
+    let table = |rel: &str| -> Option<toml::Table> {
+        std::fs::read_to_string(repo_root.join(rel))
+            .ok()?
+            .parse::<toml::Table>()
+            .ok()
+    };
+    let text = |t: &toml::Table, path: &[&str]| -> Option<String> {
+        let (last, parents) = path.split_last()?;
+        let mut at = t;
+        for key in parents {
+            at = at.get(*key)?.as_table()?;
+        }
+        Some(at.get(*last)?.as_str()?.to_string())
+    };
+
+    let mut out: Vec<Pin> = Vec::new();
+    let mut push = |what, source, value: Option<String>| {
+        let Some(value) = value else { return };
+        if is_dotted_number(&value) && !out.iter().any(|p: &Pin| p.value == value) {
+            out.push(Pin {
+                what,
+                source,
+                value,
+            });
+        }
+    };
+    push(
+        "the toolchain channel",
+        "rust-toolchain.toml",
+        table("rust-toolchain.toml").and_then(|t| text(&t, &["toolchain", "channel"])),
+    );
+    push(
+        "the engine pin",
+        "`[meta] required_version`",
+        cfg.meta.required_version.as_deref().map(|v| {
+            // One comparator, the two-character forms first, then its spacing.
+            let v = v.trim_start();
+            [">=", "<=", "=", "^", "~", ">", "<"]
+                .iter()
+                .find_map(|op| v.strip_prefix(op))
+                .unwrap_or(v)
+                .trim_start()
+                .to_string()
+        }),
+    );
+    let manifest = table("Cargo.toml");
+    push(
+        "the package version",
+        "the root Cargo.toml",
+        manifest.as_ref().and_then(|t| {
+            text(t, &["workspace", "package", "version"])
+                .or_else(|| text(t, &["package", "version"]))
+        }),
+    );
+    out
+}
+
+/// `1.100.1`, `0.32.0`, `1.92`: digits in two or more dot-separated groups.
+fn is_dotted_number(v: &str) -> bool {
+    let mut groups = 0;
+    for part in v.split('.') {
+        if part.is_empty() || !part.bytes().all(|b| b.is_ascii_digit()) {
+            return false;
+        }
+        groups += 1;
+    }
+    groups >= 2
+}
+
+/// Whether `command` names `version` as a whole token, written plainly
+/// (`0.32.0`) or with its dots escaped for a pattern (`0\.32\.0`, and the
+/// doubled form a quoted shell string needs).
+///
+/// A token: the character before is not a digit or a dot, and what follows is
+/// not a digit or a further `.<digit>` group. `10.32.0` and `0.32.01` do not
+/// name `0.32.0`, and neither does `0.32.0.1`.
+fn names_version_literal(command: &str, version: &str) -> bool {
+    [".", "\\.", "\\\\."]
+        .iter()
+        .any(|dot| contains_token(command, &version.replace('.', dot)))
+}
+
+fn contains_token(haystack: &str, needle: &str) -> bool {
+    let bytes = haystack.as_bytes();
+    let mut from = 0;
+    while let Some(i) = haystack[from..].find(needle) {
+        let start = from + i;
+        let end = start + needle.len();
+        let before_ok =
+            start == 0 || !(bytes[start - 1].is_ascii_digit() || bytes[start - 1] == b'.');
+        let rest = &bytes[end..];
+        let after_ok = match rest {
+            [d, ..] if d.is_ascii_digit() => false,
+            [b'.', d, ..] if d.is_ascii_digit() => false,
+            [b'\\', b'.', d, ..] if d.is_ascii_digit() => false,
+            [b'\\', b'\\', b'.', d, ..] if d.is_ascii_digit() => false,
+            _ => true,
+        };
+        if before_ok && after_ok {
+            return true;
+        }
+        from = start + 1;
+    }
+    false
 }
 
 /// Both ids' ordinals, or `None` when either lacks one (spec 046 §3.3).
