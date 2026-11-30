@@ -39,9 +39,8 @@ declares `amends_verification` and carries the block with the number changed
 That cost is measured in this corpus. On the day this is filed, spec 211
 holds a block carried through fourteen predecessors, and five of its commands
 name `0.32.0`. Each of the last five releases was a spec whose acceptance
-change was those literals. Spec 214 made the pin move itself mechanical at
-the coupling gate; this spec makes the acceptance side visible before it is
-written, so a new block reads the value from its source and asserts
+change was those literals. This spec makes that cost visible before a block
+is written, so a new block reads the value from its source and asserts
 agreement.
 
 ## 2. Territory
@@ -69,7 +68,7 @@ sources carrying the same value are one pin, named for the first source in
 the table's order. A repository with no pin gets no diagnostic.
 
 `rust-version` is not a pin: it is a promise to consumers and moves by
-decision (spec 214 section 4).
+decision.
 
 ### 3.2 The block that is judged
 
@@ -133,8 +132,8 @@ In `tests/lint.rs`, over a repository pinned three ways:
 **D-1 (2026-11-30): the pins are read, not configured.** A list of patterns
 in `spec-spine.toml` would need a new key, and `Config` denies unknown
 fields, so no released engine could read a repository that set it. The three
-sources are the ones spec 214 treats as pin moves, and each is read from the
-file that states it.
+sources are the ones a toolchain move and a release change, and each is read
+from the file that states it.
 
 **D-2 (2026-11-30): `info`, with no flag.** A lint that is off by default is
 not read. `info` prints in every `lint` run and fails no gate.
