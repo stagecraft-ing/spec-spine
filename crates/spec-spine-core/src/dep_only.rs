@@ -902,6 +902,8 @@ jobs:
             &ENGINE.replace("=0.32.0", "=0.33.0")
         ));
         assert!(engine_pin_only_change(ENGINE, ENGINE));
+        let commented = format!("# pinned\n{ENGINE}");
+        assert!(engine_pin_only_change(ENGINE, &commented));
     }
 
     #[test]
@@ -970,6 +972,8 @@ criteria = "safe-to-run"
         let head = VET.replace("4.6.7", "4.6.9").replace("3.0.4", "3.0.10");
         assert!(vet_exemption_versions_only_change(VET, &head));
         assert!(vet_exemption_versions_only_change(VET, VET));
+        let commented = format!("# audited\n{head}");
+        assert!(vet_exemption_versions_only_change(VET, &commented));
     }
 
     #[test]
