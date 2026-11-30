@@ -218,7 +218,7 @@
       "1-2-adoption-must-not-narrow-the-gate": "c0b6dc20a198b718f7e3f8d6fc7e5a59ee0c292bd5e16c20da62c96fdac3a38b",
       "1-3-the-pin-is-intentionally-different-here": "d49ec9f52f4ef53fe030154305d0dacce2ea6122eaa3bfacd393624d70a34ea5",
       "1-purpose": "f3989359debcb459f218087355e14ba440e1774d4c1ceebea470aa6ae9227fb4",
-      "156-statecraft-profile-11-governs-this-repository": "60866d70f0c9345ac4df1547f7a0fda9544ae2211e6e6262dc1dede2bb895e02",
+      "156-statecraft-profile-11-governs-this-repository": "3aaa2c328c38eefcd027faa99d696bb75d4814c9f6efd89f72a69eea794492eb",
       "2-territory": "44e70a43aa2e35f7007790cfc47890a743d662ba6e7828f7eed9226b686891e2",
       "3-1-one-recorded-profile-11-adoption": "4c3c6650b732cf0045f3f0b8a58d7b8dd7beb5c8992366b6dd00725beb8496e6",
       "3-2-profile-11-owns-the-aggregate-and-the-local-gate": "eb640a6243e02e0c875c515ffe0686c640eb8f2c97398ef8efd4a2b5a064cb19",
@@ -230,7 +230,7 @@
       "3-behavior": "ad51d734d2385896dd3fdba1a51f258291cb7f0bdf60f6d9d711326e901edac6",
       "4-out-of-scope": "ff8d21a5a90a9ab242b5a6284bac1ccedcf5f86aeb5461c8bbcf8d74e56b0ea5",
       "5-resolved-decisions": "25d75a23364e59539a51fadec108bb9643c68cb5d965f6a73464883c936e54c6",
-      "verification": "d6ab3e085a2a702cbe00a94d5bacefaa3e845c49640041051131a1539258f945"
+      "verification": "2f7d6e0cbb2d2bf7e5f01003837b859f805b12ec540cc4029e04d934d2327a5c"
     },
     "sectionHeadings": [
       "156: Statecraft Profile 11 governs this repository",
@@ -256,6 +256,6 @@
     "summary": "Statecraft is the adopted owner of the managed development environment, but this repository still carries its pre-adoption CI workflow, AI review and instruction surface. Profile 11 is adopted at one recorded identity, with its exact spec-spine pin and managed authority files, while the Windows, MSRV, cargo-deny, no-default-features, self-governance and determinism checks particular to this engine remain required behind the one ci-gate status.\n",
     "title": "Statecraft Profile 11 governs this repository"
   },
-  "shardHash": "a24c0a7f39d5902b8a210b56b446e7710453606d76ba7bb4b39f258fc55d632d",
+  "shardHash": "1c2e324729b12af42ba6c4b9936cb273fee85ebfb3bfced8a34ea414c89288d1",
   "specVersion": "1.11.0"
 }

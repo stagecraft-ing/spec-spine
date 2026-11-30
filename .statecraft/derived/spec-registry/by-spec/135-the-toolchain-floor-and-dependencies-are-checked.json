@@ -145,7 +145,7 @@
       "1-1-the-declared-floor-was-false": "6cb1a07b35a74b062058992ab7bb27a461871b255939a760df8ea4fc65d7e1c8",
       "1-2-dependencies-were-never-checked": "ac3d511d1841bfb091538f7c83d45377278cb0327779745d5c63012e56cebb7c",
       "1-purpose": "1854b7b863fa2c2044553066e87703492a41352738b2de145fc85e892591f799",
-      "135-the-toolchain-floor-and-the-dependencies-are-checked": "209587841789db77c75852178dd7182a16c4a8e568047c38b12afb77c7c4a269",
+      "135-the-toolchain-floor-and-the-dependencies-are-checked": "b90043ef64d9542e541179f62fb3afe8c8b3622764efe62edf6d306d08ff09af",
       "2-territory": "56ded20a930e4070b4e64a73cf913843b85490ae24d6814c16e3f18ab26cefb9",
       "3-1-the-declared-floor-is-built-and-tested": "9f24ed1a3fc4c4deeabe5655d2fd8dcc7fd7a3a0bef7d8ab5d92d305c810a064",
       "3-2-the-dependencies-are-checked": "cf377de0624a952986b3d6b2b58b0d5846f39223c00efef9f37ec638c4030b38",
@@ -153,7 +153,7 @@
       "3-behavior": "813c84042ec4375520f042d2ed67dce58c55a08d1fd64a64f1cd90288bae2ac7",
       "4-out-of-scope": "b51b6ab6f0ee5910e4c24c5b21ba0f9948cef773a97c9f58c349d6f27245794d",
       "5-resolved-decisions": "d345ed1108d72d968ed82e02fb54c4c24450252bb9c7078c2d11bdc8c80d22a2",
-      "verification": "09c4af1ba74f71bdc4c27167ad7a3eee1b8710127a704b8dc7c223ebac151f73"
+      "verification": "6f9c65d07b53783756b1f94cd7d7ca155a44161cf8d693b2e81753fe84f58c62"
     },
     "sectionHeadings": [
       "135: The toolchain floor and the dependencies are checked",
@@ -174,6 +174,6 @@
     "summary": "The workspace declares `rust-version = \"1.85\"` and nothing ever built it there; the code uses let-chains, stable only since 1.88, so the declaration was false. Dependencies were never checked for advisories, licenses or sources, and the dev tree carried two open RustSec advisories through `jsonschema`'s HTTP resolver, which no test uses. CI now builds and tests at the declared `rust-version`, read from `Cargo.toml`, and runs `cargo deny check` against a committed `deny.toml`; both are required through `ci-gate`. `jsonschema` drops its default features, which removes the whole HTTP and TLS dev tree and both advisories, and the declared `rust-version` is corrected to the measured floor. `CONTRIBUTING.md` states the loop.\n",
     "title": "The toolchain floor and the dependencies are checked"
   },
-  "shardHash": "d7404a064a205a9cd19ab4832d35dd14b0363ea98f138908c43339c075f78033",
+  "shardHash": "e8399169b00f82d34ded0025900d46f4a916e47a33b0a571b05ad4747e3654f3",
   "specVersion": "1.11.0"
 }

@@ -1,0 +1,15 @@
+{
+  "mapping": {
+    "amends": [
+      "211-profile-29-governs-this-repository"
+    ],
+    "dependsOn": [
+      "211-profile-29-governs-this-repository"
+    ],
+    "implementingPaths": [],
+    "specId": "218-the-carried-block-asserts-agreement",
+    "specStatus": "draft"
+  },
+  "schemaVersion": "1.3.0",
+  "shardHash": "ed327cbc06582408fe46259521b2d62ce1a6348fb9bd53c5b1faf53eaf3dc3a3"
+}

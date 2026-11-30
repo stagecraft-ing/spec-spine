@@ -103,7 +103,7 @@
     "risk": "medium",
     "sectionDigests": {
       "1-purpose": "f1b7d855e65f52e2000045ccd8c85089f402e9b9f4f51c4611b78f006567c454",
-      "134-the-suite-runs-on-windows": "02839c1474a58fcd0a58911fbc9043cabe14ba5f1cc6229148b2b8a535217c2c",
+      "134-the-suite-runs-on-windows": "9ac3ae417bcfb0a4f85456790207e60636e5761a177fe1878a93c2f7e4cc17f1",
       "2-territory": "c80e1d6056eaf501cc9d1d374519364df053c8599b55f7ba9fe32dc773ece246",
       "3-1-a-windows-test-check-of-its-own": "689c07cc9f937757b6b2427d6e552d04e1dda1894862855e9c679f79a56ffbd5",
       "3-2-nothing-is-skipped-silently": "855cd5b5c4b2e7cd56a7524c0237a6f5050ed7d8701d3eb15d82159df05d4888",
@@ -111,7 +111,7 @@
       "3-behavior": "a373c6f62260ae76ee5f0370f4891abab632c8bf4bf039e9291d7af2906a26ce",
       "4-out-of-scope": "70f3afa5ca642065beb5dd7ed90f24e51fec22fda263eeb05d19ef60dd822f95",
       "5-resolved-decisions": "0fc971b860ea958247b284954c0c38b08806e94e4a9f2153b6dea981365851a8",
-      "verification": "80a81bb037d88b349835fb740b1ea7de5e7e622ec47e2a406081ca6b52202cdc"
+      "verification": "7b813ca88918b4a928a8d62710d11afdeac2e82b706c9af3aab86abcb39eba30"
     },
     "sectionHeadings": [
       "134: The suite runs on Windows",
@@ -130,6 +130,6 @@
     "summary": "spec-spine ships a Windows binary and proves its shard trees byte-identical on Windows, but CI only ever built there: the workspace test suite ran on Linux alone, so a Windows behavior difference could ship with every check green. A `test (windows)` job now runs `cargo test --workspace` on `windows-latest` as a check of its own, required through `ci-gate`. A test that cannot run on Windows is gated or quarantined in its source with a tracked finding, never skipped by the workflow, and Windows results are reported apart from build results.\n",
     "title": "The suite runs on Windows"
   },
-  "shardHash": "a114852e8d951ac14bc0170cbdbcbe94aee0dc2f85df805e984e5fd4b706be4b",
+  "shardHash": "dfba11042f9a9c9bc9b3cb1a7f208f1d5087548e69b38e77e428276eadc1c485",
   "specVersion": "1.11.0"
 }
