@@ -1,0 +1,86 @@
+{
+  "record": {
+    "created": "2026-11-29",
+    "declaresAcceptance": true,
+    "dependsOn": [
+      "135-the-toolchain-floor-and-dependencies-are-checked"
+    ],
+    "extends": [
+      {
+        "nature": "additive",
+        "spec": "096-compaction-is-a-verb-not-a-session",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/compact.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "165-digest-guarded-edit-plans",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/edit_plan.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "105-governed-scope-is-enabled-here",
+        "unit": {
+          "kind": "file",
+          "path": "CLAUDE.md"
+        }
+      }
+    ],
+    "id": "216-the-pinned-toolchain-follows-stable",
+    "implementation": "complete",
+    "kind": "tooling",
+    "owner": "The spec-spine Authors",
+    "references": [
+      {
+        "role": "the pin this spec states the rule for",
+        "unit": {
+          "kind": "file",
+          "path": "rust-toolchain.toml"
+        }
+      },
+      {
+        "role": "declares the floor, which does not move",
+        "unit": {
+          "kind": "file",
+          "path": "Cargo.toml"
+        }
+      }
+    ],
+    "risk": "low",
+    "sectionDigests": {
+      "1-purpose": "190d64bff112acc4e55db05a2fb2443fffd212102182d5352ca01e9d6da1f17f",
+      "2-territory": "de9aa96f627aa9feeeb9eaecabe06665ab026a9432f6c8da74bcb164af80f8a6",
+      "216-the-pinned-toolchain-follows-the-newest-stable-release": "5cae9e9b355064290dc30ffc214ba8c43e3f5e2c440418cf7b7638bcccad9c4c",
+      "3-1-the-pin-is-exact-and-follows-stable": "ed76c4b2b07b9c8acf12338da6b53306adc3f6ef59e6d36fc2e7467f2c2d43f9",
+      "3-2-the-floor-does-not-move-with-the-pin": "8f9e9914254527aa70019f3366b261484c769e8fe2bc2b6749fc595892e7680a",
+      "3-3-the-move-to-1-100-1": "d0784c64961fd9ba8f349cbf6a370c58deb9fffef9ee09ab3ff642edaee7db52",
+      "3-behavior": "05bec7f9ef1109fede434ccfc99fb621ff9899a94eab4abe645efde665400fd0",
+      "4-out-of-scope": "3f1c7976420e87136222f7817c7b4d771eceed2cbb394c705557c7044b389851",
+      "5-resolved-decisions": "0324bd7973f589ba97b78e81b923393ba2fb38df7b40ac9521182a72629064ad",
+      "verification": "e1268b40c461c05fe90e56019f750cbaff6080a29cd5d82b92dbb2aec7432705"
+    },
+    "sectionHeadings": [
+      "216: The pinned toolchain follows the newest stable release",
+      "1. Purpose",
+      "2. Territory",
+      "3. Behavior",
+      "3.1 The pin is exact and follows stable",
+      "3.2 The floor does not move with the pin",
+      "3.3 The move to 1.100.1",
+      "4. Out of scope",
+      "5. Resolved decisions",
+      "Verification"
+    ],
+    "specPath": "specs/216-the-pinned-toolchain-follows-stable/spec.md",
+    "status": "draft",
+    "summary": "`rust-toolchain.toml` pinned 1.92.0 while stable reached 1.100.1, and no spec said when the pin moves. This spec moves the channel to 1.100.1 and states the rule: the pin is an exact stable release and follows the newest one; the floor adopters build with (`rust-version`, spec 135) is a separate promise and does not move with it. Two findings the newer clippy raises are fixed with no behavior change. The acceptance asserts the pin's form and that the documents agree with it, not the version.\n",
+    "title": "The pinned toolchain follows the newest stable release"
+  },
+  "shardHash": "2976fca20d9810f7f0941a5879ef6a039ffe8ee0ea8292a0d549b2ba80d147b9",
+  "specVersion": "1.11.0"
+}
