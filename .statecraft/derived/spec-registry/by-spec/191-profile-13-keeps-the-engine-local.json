@@ -100,11 +100,11 @@
     "kind": "tooling",
     "sectionDigests": {
       "1-purpose": "3ace3970e460be811d7f673000a188136d0c968adf3dc26225a3385203595d7e",
-      "191-profile-13-keeps-the-exact-engine-local": "3a6979642d7a950fbcfa6328cc8e9dee1b57ddc1c5373a6a252b9ab8fb270d3b",
+      "191-profile-13-keeps-the-exact-engine-local": "0c566053c91830d769170c6a7a9a5ad1e89766137292a19702c1ca418d9e29a0",
       "2-territory": "cad41669842119a6109df280315a0f2ba245bfd33641942c200a8dd07aa2c7ab",
       "3-behavior": "5e5e4bf35eabd04ca282bfe2e76bc2cdf4b0b3ab540a8dc2354e6d19817ec9dc",
       "4-acceptance-amendment": "751513351b3eabf64846ad4aca78aa55ddaff873a23a3a3db267b4fa6091f205",
-      "verification": "9617368863fbdc78a3dd53974788c3ef0649e74921fffc208bbcfc0a69750974"
+      "verification": "85b82f89081cf085f02c8b077dbdd3a6177eacbae59e82fc7563ee3aae388d6c"
     },
     "sectionHeadings": [
       "191: Profile 13 keeps the exact engine local",
@@ -119,6 +119,6 @@
     "summary": "Adopts Statecraft revision 13 without narrowing the engine-specific checks or retiring the repository-owned merge-queue acceptance sweep.\n",
     "title": "Profile 13 keeps the exact engine local"
   },
-  "shardHash": "7361036fe3a614e36900e574ee464d59a76bd608c26f37bdc1d0442633879e59",
+  "shardHash": "3f8cf9b6efa277265905dec7096bf491207dbdd45bce7b1098ee27de8a149b0f",
   "specVersion": "1.11.0"
 }
