@@ -35,8 +35,8 @@
       }
     ],
     "specId": "212-rustix-moves-to-1-1-6-for-rustsec-2026-0486",
-    "specStatus": "draft"
+    "specStatus": "approved"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "1db713cde914e0f1a4874c703bf7258fcd76e51c41c848ce728ce1ee757a14ae"
+  "shardHash": "06068acaf2817cb81789ef9e9436aa8fc5b9c408833ec98f715b80c49773a650"
 }
