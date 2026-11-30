@@ -146,7 +146,7 @@
     "sectionDigests": {
       "1-purpose": "99e50a9b5d2939de0b9b4d561972afd67eb0694cc9ff82aac0a41d4b654410b3",
       "2-territory": "963a8daf9774d8801845608fd50e61a18f8518e6deb7540341e33a5e9f76f1a8",
-      "210-profile-28-governs-this-repository-and-the-merge-queue-is-declared": "d8103d9ed09ddea902991a87d34db8f8a193007018464b1d69857c74c115cda4",
+      "210-profile-28-governs-this-repository-and-the-merge-queue-is-declared": "e6c752db7e39d6513a750f0d9e6c934ccda17138d85e58eb31e14cf47ba5e325",
       "3-1-revision-28-is-the-recorded-profile": "9e5cfdfd9d42719efa5c94fc9dfd95abdfafb55a71ac11525aed44c5bfde0eeb",
       "3-2-the-aggregate-requires-twelve-jobs-amends-191-3": "5702eb861be075c6008862cb094729e8863f7a8645d5149117cd6eb5da6ccc22",
       "3-3-the-merge-queue-is-declared": "d9ade80cacdaa6548fe3c2b6e5b16ec38daa0e76dfd9707a47d644beae60029b",
@@ -155,7 +155,7 @@
       "3-behavior": "e1503160819d9c23b859808f2e5f28b25b21156afb502f228f3ff4c028ad9e2a",
       "4-out-of-scope": "ebbb707f4ca3dc324c084a474d3e4c602202d59554c65789273b6db801663786",
       "decisions": "a420474d883b50df2f9079fe576ac8a3e3073cb704317ec1a9523a4006f20bf7",
-      "verification": "701a770af643b340c35c197a7312ed2065756ca931129674e030c37b7e2b25b4"
+      "verification": "49d94a68ce49eea3d92ccf40930b4de7dd3d5748d46bfdb42d6662963c7c2b40"
     },
     "sectionHeadings": [
       "210: Profile 28 governs this repository, and the merge queue is declared",
@@ -176,6 +176,6 @@
     "summary": "The repository runs Statecraft's github-actions-rust profile at revision 13. Revision 28 adds five required jobs (preflight, supply-chain, workflow-lint, sg-scan, secret-scan), a policy-isolation guard, a reviewer guide, a remote desired-state record and a merge-queue rule for post-merge pushes. This spec adopts it in three pull requests: a preparation under revision 13 that declares the queue, gives every extra job the post_merge input and clears the workflow lint; a change that hashes the files the render adds; and the render itself. Spec 191's aggregate of seven jobs and its 15-minute review become twelve jobs and 20 minutes.\n",
     "title": "Profile 28 governs this repository, and the merge queue is declared"
   },
-  "shardHash": "978ae405e86df49aac21890f58cad4b639a15b31791a9c215f1ae6c033c0bc89",
+  "shardHash": "8318b62cd610d1e6f70e53af5c06af01c4d0df4498328c062ed86bfe048ea683",
   "specVersion": "1.11.0"
 }

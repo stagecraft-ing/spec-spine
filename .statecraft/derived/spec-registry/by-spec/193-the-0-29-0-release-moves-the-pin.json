@@ -60,14 +60,14 @@
     "kind": "tooling",
     "sectionDigests": {
       "1-purpose": "f31dc3209279905a549ffb27103365616405e767746ace6391338f1a9f2f0920",
-      "193-the-0-29-0-release-moves-the-package-version-and-the-pin-together": "3b942d0fc650b6d175dfb7d7d4443620c5d3a597422f690775e2f43244978894",
+      "193-the-0-29-0-release-moves-the-package-version-and-the-pin-together": "c40234cb91f23a5de9b1ee2ac966a25aaba483cc8bf2eca65c5b423e2e022f3e",
       "2-territory": "9df46dd875c40e88c597f0611273b710f1f52994916014b11a4012a3145fc497",
       "3-1-one-version-one-pin": "77c7d83f2d731215e83e46ced5f0d08bd1ff9a3c53768f93ffd5287747bca49c",
       "3-2-the-release-precedes-the-merge": "d7ff67a8fd7f7e4fd78f0499987e36a0e7edcba4e8e6a07fa7bfa5721c58c57d",
       "3-3-acceptance": "92ad5d155a13c423d74920521d665b9c2adab6b4ceef512f7c2f4b0033a16abc",
       "3-behavior": "dbf44f9dcca557ea92e48bf8df5b7e9d26e05c6cd5112cba935e8d0036a740eb",
       "decisions": "276bdff2cc5239c9c7618dc48d9d487b34e3f9036284c21000075c646e734a22",
-      "verification": "4109268f98336ab6a4de3ea97bdd0c3ffec86ca220fcda655e34043e188a4b5a"
+      "verification": "7230fdb9fccc5fd7b73b8ea9adfa8ad85a52872f236044ec15c87baecb1e1666"
     },
     "sectionHeadings": [
       "193: The 0.29.0 release moves the package version and the pin together",
@@ -85,6 +85,6 @@
     "summary": "`main` moves from 0.28.0 to 0.29.0 and the exact engine pin moves with it in the same change, as spec 156 3.3 requires. The release is cut from this change's head before it merges, because the managed gate installs the pinned release and a pin to an unpublished version cannot pass it.\n",
     "title": "The 0.29.0 release moves the package version and the pin together"
   },
-  "shardHash": "ff99f606ceae3bbd36aa9cb8a07b4b59543c2481cb7461cd04d01983451731cf",
+  "shardHash": "2fd5fbfd855e3b1ee4124cc26237b1733865fdaced64968bbcf4bdc023cbfd9d",
   "specVersion": "1.11.0"
 }
