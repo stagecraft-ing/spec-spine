@@ -1172,6 +1172,9 @@ fn l019_is_silent_for_agreement_and_for_near_miss_tokens() {
                 "sh -c 'test \"$(tool --version)\" = \"tool $(read-version Cargo.toml)\"'",
                 // Longer and shorter numbers are other versions.
                 "echo 10.32.0 0.32.01 0.32.0.1 1.100.10 21.100.1",
+                // The same holds for a longer number written as a pattern.
+                r"grep -qE '0\.32\.0\.1|1\.100\.1\.2' f",
+                r#"sh -c "grep -qE '0\\.32\\.0\\.1' f""#,
                 "grep -q '^rust-version = \"1.90\"$' Cargo.toml",
             ],
         ),

@@ -58,12 +58,15 @@ agreement.
 | Pin | Source |
 |---|---|
 | the toolchain channel | `rust-toolchain.toml`, `toolchain.channel` |
-| the engine pin | `[meta] required_version`, with a leading comparator (`=`, `^`, `~`, `>`, `<`) removed |
+| the engine pin | `[meta] required_version`, with one leading comparator (`=`, `^`, `~`, `>=`, `<=`, `>`, `<`) removed |
 | the package version | the root `Cargo.toml`, `workspace.package.version`, else `package.version` |
 
 A value counts only when it is a dotted number of two or more groups
 (`1.100.1`, `0.32.0`, `1.92`). A file that is absent or does not parse, a
-missing key and a named channel such as `stable` contribute no pin. Two
+missing key and a named channel such as `stable` contribute no pin. A floor
+such as `>=0.32.0` is a pin on the same terms as an exact one, because a
+command that names it fails when the floor moves; a requirement of more than
+one comparator is not a dotted number and contributes none. Two
 sources carrying the same value are one pin, named for the first source in
 the table's order. A repository with no pin gets no diagnostic.
 
@@ -85,8 +88,8 @@ A command names a pin when the value appears in it as a whole token, written
 plainly (`0.32.0`) or with its dots escaped for a pattern (`0\.32\.0`, and
 the doubled-backslash form a quoted shell string needs). A token is bounded:
 the character before is not a digit or a dot, and what follows is not a
-digit or a further `.<digit>` group. `10.32.0`, `0.32.01` and `0.32.0.1` do
-not name `0.32.0`.
+digit or a further `.<digit>` group in any of the three spellings. `10.32.0`,
+`0.32.01`, `0.32.0.1` and `0\.32\.0\.1` do not name `0.32.0`.
 
 ### 3.4 The diagnostic
 
@@ -139,12 +142,6 @@ from the file that states it.
 not read. `info` prints in every `lint` run and fails only a gate that asks
 for `--fail-on-info`.
 
-**D-5 (2026-11-30): this corpus is such a gate, so the restatement lands
-first.** Spec 051's acceptance runs `lint --fail-on-info` here, and the
-diagnostic reports spec 211's block. The merge queue refused this change for
-that reason on 2026-11-30. The change that restates the block merges before
-this one, after which the corpus has no finding.
-
 **D-3 (2026-11-30): one diagnostic per spec and pin.** A carried block names
 the same value in several commands; one line with the count says what to
 change without repeating itself.
@@ -153,6 +150,12 @@ change without repeating itself.
 2026-11-29 as part of removing the per-release ceremony. Ratification remains
 the owner's act. The diagnostic reaches this repository's own gate when a
 release carries it and the engine pin moves.
+
+**D-5 (2026-11-30): this corpus is such a gate, so the restatement lands
+first.** Spec 051's acceptance runs `lint --fail-on-info` here, and the
+diagnostic reports spec 211's block. The merge queue refused this change for
+that reason on 2026-11-30. The change that restates the block merges before
+this one, after which the corpus has no finding.
 
 ## Verification
 

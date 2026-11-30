@@ -660,7 +660,13 @@ fn pinned_values(cfg: &Config, repo_root: &Path) -> Vec<Pin> {
         "the engine pin",
         "`[meta] required_version`",
         cfg.meta.required_version.as_deref().map(|v| {
-            v.trim_start_matches(['=', '^', '~', '>', '<', ' '])
+            // One comparator, the two-character forms first, then its spacing.
+            let v = v.trim_start();
+            [">=", "<=", "=", "^", "~", ">", "<"]
+                .iter()
+                .find_map(|op| v.strip_prefix(op))
+                .unwrap_or(v)
+                .trim_start()
                 .to_string()
         }),
     );
@@ -714,6 +720,7 @@ fn contains_token(haystack: &str, needle: &str) -> bool {
             [d, ..] if d.is_ascii_digit() => false,
             [b'.', d, ..] if d.is_ascii_digit() => false,
             [b'\\', b'.', d, ..] if d.is_ascii_digit() => false,
+            [b'\\', b'\\', b'.', d, ..] if d.is_ascii_digit() => false,
             _ => true,
         };
         if before_ok && after_ok {
