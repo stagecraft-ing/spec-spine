@@ -33,7 +33,7 @@
     "owner": "The spec-spine Authors",
     "risk": "high",
     "sectionDigests": {
-      "094-one-gate-and-the-boundaries-it-holds": "920a7f52b36078830abea96e17695366c1d599282e4925eb44ac7f109c51afd8",
+      "094-one-gate-and-the-boundaries-it-holds": "5a18964240c49e469971f8ad8afde8a67d44dc4b54c4ff6ead11b44cc19d6925",
       "1-1-one-chain-five-documents-and-a-copy-in-each": "2904e0d5a41f0bc430812f254bd5ed97ba51aaa29d06b2d885e287e6cda79440",
       "1-2-three-boundaries-one-definition": "e70627bcb26c92002f331348dc6757d585621cab0d8abfe76b79c726c3449f38",
       "1-3-the-five-this-replaces": "9e6afcb4793695ddfd46d72a7fac1c3cc6f29f4a3386a715e4d567eaa41ad090",
@@ -53,7 +53,7 @@
       "6-what-the-five-said-that-is-not-carried-here": "88197dbcfe4c4a4889a8b93faefeaaa080361a5bd7299a94610287e2bff76319",
       "7-out-of-scope": "b3bd48c2276c0ce8db3dfe4d5c92707cef6c8dc87b5b61850a7cd36cfbad5ca2",
       "8-resolved-decisions": "ba3169e26555f2122f94ec49b3ea1f5af90ef87ac148a9aff63464088cbe8c29",
-      "verification": "bb0f464c56da129bab6d0b0fb914bf12f1c8ca3b6803de306aa9e5581b8dd717"
+      "verification": "227b6a76327517c85e90293c3136bc1da9e656a74ffd57651f188629f429bb1b"
     },
     "sectionHeadings": [
       "094: One gate, and the boundaries it holds",
@@ -83,6 +83,6 @@
     "summary": "The governed loop has one definition and three boundaries where it is enforced: the commit, the pull request, and the merge. Five specs described that, each written against a copy the repository distributed. 020 put the merge driver in `.githooks/`; 064 wrote the composite gate as `kit/Makefile` and the workflow as `kit/govern.yml`; 089 fixed the guard that conflated a skip with a failure; 090 added the commit-boundary hook; 114 gave the target its controls and made the workflow call it instead of restating it. Spec 092 removed the copies and moved the gate to the repository root. This spec is the gate, in one place: the target and its controls, the two CI legs that call it, the commit-boundary hook that refuses without repairing, and the merge driver that resolves a same-shard conflict by regenerating rather than by leaving markers.\n",
     "title": "One gate, and the boundaries it holds"
   },
-  "shardHash": "1667f8db5c55c5e6e424aee0491a4fb0be0806aa7517beeed5461933230d0682",
+  "shardHash": "b886a1794e8b3e0005cb48d8c6b74823e5e225472c658efcab38b348a5064be8",
   "specVersion": "1.11.0"
 }

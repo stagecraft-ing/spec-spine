@@ -61,7 +61,7 @@
     "kind": "tooling",
     "sectionDigests": {
       "1-purpose": "2caa8e261006e929df376bbba999e4e34910af1110a8b4eb5416c5b1fab6e37f",
-      "199-the-0-31-0-release-moves-the-package-version-the-pin-and-the-index-schema-together": "e539e82e24d06b5091367561bd183ed31ce3410eb5d600c9081291c10203c81d",
+      "199-the-0-31-0-release-moves-the-package-version-the-pin-and-the-index-schema-together": "32bebac147ec7f4cf51a92e3a62e22012e2dafb16dd705e25a62c9df6be652d0",
       "2-territory": "abce161e4dd86be650d27f8ecf001f23f5a49fb491357892aa460a13877c1075",
       "3-1-one-version-one-pin": "559a80302ff561d9fe21009c8ed725663f14fb0f5e04b50bca955fd137b87c79",
       "3-2-the-release-precedes-the-merge": "b7592f011f6ac8af594ddb2eddd6599b4cd75b461770f87546d4e90852144f0e",
@@ -69,7 +69,7 @@
       "3-4-acceptance": "d736def3c24bb445c200b09e4bc983103290963d700c04b16b28ecb8944b3d5b",
       "3-behavior": "3a27c612cf006101014a451c62df85c5914406a66644a3672139231e7c568032",
       "decisions": "da44201f888b822f050a1deaec75e0564291f1abb06a9a0aac219b6342f38e73",
-      "verification": "c9412298d1c9fe686f8fefa22e4ddfdce2324d0be1d95b0e7fb0ff7b601be3f9"
+      "verification": "4e2b3bb225d4ec928cdf4a2ec8617e025263150f0b83735e6a2f3e368488cdd5"
     },
     "sectionHeadings": [
       "199: The 0.31.0 release moves the package version, the pin and the index schema together",
@@ -88,6 +88,6 @@
     "summary": "`main` moves from 0.30.0 to 0.31.0 and the exact engine pin moves with it in the same change, as spec 156 3.3 requires. Spec 163's index schema restamp to 1.3.0 rides the same change (163 D-9). As for 0.30.0 (spec 195 3.2), the release is cut from this change's head before it merges, because the managed gate installs the pinned release and a pin to an unpublished version cannot pass it.\n",
     "title": "The 0.31.0 release moves the package version, the pin and the index schema together"
   },
-  "shardHash": "1c7f5721ed118450ea2146836662c5787d94a8e0458c235cac7ab4496a707199",
+  "shardHash": "4ec362dff363fb9da7d067773141f07511c13376d6d51a244462d59585c90ae0",
   "specVersion": "1.11.0"
 }
