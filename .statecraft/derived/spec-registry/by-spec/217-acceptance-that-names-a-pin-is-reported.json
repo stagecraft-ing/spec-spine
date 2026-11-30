@@ -32,15 +32,15 @@
     "sectionDigests": {
       "1-purpose": "737b46c0a71da13e5fc9b1e54551d05a0241e1ad7b8c80c1532b6f33de6b018d",
       "2-territory": "2cf8769ed9f09ba744efa90b5029699a8e782d0852c0ffc94598768f54123bca",
-      "217-acceptance-that-names-a-pin-as-a-literal-is-reported": "fe288210e150eb20b8d46da697bf17b8eacc66af04844d42cb0387f926151b2a",
+      "217-acceptance-that-names-a-pin-as-a-literal-is-reported": "e49d7ffc8f73921bffb3840b6b46daaf68cdb48187dff108d6e7b947f73ef3d5",
       "3-1-the-pins": "74cf35496568191e95c9c6333e0d676cd25fdcf694e013c9a6546d26a45e1eee",
       "3-2-the-block-that-is-judged": "a831e1c7c18eccbb12a3eb6d381cbe05f3ed5dc886908ca70d0b26f166172d47",
       "3-3-the-match": "5835a109c37ff550d5808d8c9bc1cbd7212fd57da5cb59ed1faf0baef94275e4",
       "3-4-the-diagnostic": "3e3edc8ce86f40c02beb7f9a479d3aa2575302b72f7f016721d8638aca181042",
       "3-5-tests": "9a9169371cc9bd69fb32a448fcc9d1b3c8f041c4ce80d53e32f5e33d63782b32",
       "3-behavior": "19d0abb3ab8904c0d1bbc8a967b7a016a13c1792fca9f8fdba2ebf151da5e69e",
-      "4-out-of-scope": "c53bd7a89d5bf29de3ec532f7fe3d97644b441c0fe2559f761fcfe574c38efa9",
-      "5-resolved-decisions": "6c5865d7f94c0d9e55feaf6f5d99c182d082ea6f754a59322d9e386c07456c0b",
+      "4-out-of-scope": "c12240a8b3483c37daa6804d98b1bd3926802281ffd88e09c3db5e0669ed007d",
+      "5-resolved-decisions": "3d15d15d4b3b27b343757c149eab71f37eec4eb6039d8ecdaa64833e62e0e829",
       "verification": "95b5c4aa332ddb3fb8826511d9e5d2ef60465c11632b13a1547c0657d344719e"
     },
     "sectionHeadings": [
@@ -62,6 +62,6 @@
     "summary": "A `## Verification` command that writes the current value of a pin (the toolchain channel, the engine pin, the package version) passes until the pin moves and then fails, and the corpus repairs that with a new spec that carries the whole block. `lint` now reports each live acceptance block that names one of those values, as `L-019` at `info`, and says where to read the value instead.\n",
     "title": "Acceptance that names a pin as a literal is reported"
   },
-  "shardHash": "3fd76e5f57d6766ccc8c0fbfce7b8c555f8674e6c30df3fa4b46203e6c5e66fd",
+  "shardHash": "28ea4c45f2531383cc2cdbbe30941ea9815fdb3e0212c392f57f5e1d63a5fb0f",
   "specVersion": "1.11.0"
 }

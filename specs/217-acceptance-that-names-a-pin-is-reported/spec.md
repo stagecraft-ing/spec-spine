@@ -116,8 +116,8 @@ In `tests/lint.rs`, over a repository pinned three ways:
 ## 4. Out of scope
 
 - **Restating spec 211's block.** The five commands this diagnostic finds
-  here are restated as agreement assertions by a following spec, which
-  carries the block one last time for this reason.
+  here are restated as agreement assertions by a separate spec, which
+  carries the block one last time for this reason and merges first (D-5).
 - **Raising the severity.** A warning is the next step once the adopters'
   corpora are clean; it is a decision for each of them.
 - **Other pin files and other literals.** `.nvmrc`, `.python-version`, a
@@ -136,7 +136,14 @@ sources are the ones a toolchain move and a release change, and each is read
 from the file that states it.
 
 **D-2 (2026-11-30): `info`, with no flag.** A lint that is off by default is
-not read. `info` prints in every `lint` run and fails no gate.
+not read. `info` prints in every `lint` run and fails only a gate that asks
+for `--fail-on-info`.
+
+**D-5 (2026-11-30): this corpus is such a gate, so the restatement lands
+first.** Spec 051's acceptance runs `lint --fail-on-info` here, and the
+diagnostic reports spec 211's block. The merge queue refused this change for
+that reason on 2026-11-30. The change that restates the block merges before
+this one, after which the corpus has no finding.
 
 **D-3 (2026-11-30): one diagnostic per spec and pin.** A carried block names
 the same value in several commands; one line with the count says what to
