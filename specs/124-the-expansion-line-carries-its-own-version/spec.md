@@ -324,6 +324,9 @@ the floor is `>=0.17.0`, and the script does not exist.
 > Since 2026-11-26, `211-profile-29-governs-this-repository` holds 210's block in turn, so this plan runs
 > from that spec's block (spec 211 3.2).
 
+> Since 2026-11-30, `218-the-carried-block-asserts-agreement` holds 211's block in turn, so this plan runs
+> from that spec's block (spec 218 3.2).
+
 ```verify:cli
 cargo build --release --locked
 # 3.1: one version in all three manifests, and the build answers it.

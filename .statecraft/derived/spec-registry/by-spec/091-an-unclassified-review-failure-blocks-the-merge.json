@@ -33,7 +33,7 @@
     ],
     "risk": "high",
     "sectionDigests": {
-      "091-an-unclassified-review-failure-blocks-the-merge": "6cac0cc24b948e5055791f7b3efe4f1e5948285baee4b4696e2e822f820429c9",
+      "091-an-unclassified-review-failure-blocks-the-merge": "1bd46526a608556b53833b9629cf1dce225dab19548c36dd221fbbca754a6ece",
       "1-1-what-was-observed": "0a3521ce6d9df05be7d6326ddcdc4cb205ae6391c60a825b1c69250f84f16143",
       "1-2-the-misclassification": "a1f8461f668281465fd9c2f8c4eefccb333c10c8c02fec70f145ab994daaeaf6",
       "1-3-two-adjacent-holes-in-scope": "f25a67a0b43d631acab0ae6a182db2ba49395268733447e06e1a2e729fb569cb",
@@ -57,7 +57,7 @@
       "3-behavior": "2d2794b0a6c03334b517ab9b0436fa0192e8dc97f0aeaf3241743cbc8fed5410",
       "4-out-of-scope": "fe2a6d91fe49559ff76bb7a07c003675c79f3f2f0d52954f51ad6196c6493ab5",
       "5-resolved-decisions": "07562f2885e2c65a8de51add62d7031a5d9e8033cc2e109c8893fcb0031ff018",
-      "verification": "2ea84463fa400c86ef452d82fa4b6b4275f08f0031f6bb8d9ff8c0c296864cc1"
+      "verification": "b3dd6d8b4f340b1fa2f1a245ac6e7ec71968366bf805ca785fe1c2f22d17ee02"
     },
     "sectionHeadings": [
       "091: An unclassified review failure blocks the merge",
@@ -91,6 +91,6 @@
     "summary": "The AI review job classifies a failed reviewer invocation into two outcomes, and its fall-through is a pass. On 2026-09-20 the provider returned \"Your organization does not have access to Claude. Please login again or contact your administrator.\" and the job matched it against a token allowlist (`authentication_error`, `permission_error`, `unauthorized`, `forbidden`, and three more), found no match, set `review_status=api_failure`, exited 0, and `ci-gate` went green on PR #267 with no review. The refusal was prose and the allowlist reads tokens, so an access refusal took the transient-outage branch. Two further holes sit beside it: `review_status=ok` is set from exit status alone, so a reviewer that exits 0 having written nothing publishes an empty review the gate reads as reviewed, and the transient notice swallows a failed `gh pr comment` with a warning, so the one artifact that makes a skip visible can be absent while the gate still passes. This spec states the classification policy the job must implement: success and failure are separated by exit status before any text is read, refusal signals outrank transient signals inside a failed invocation, transient signals are recognized only in the contextual forms their emitting layer produces, and everything else blocks. It is defended by a test that executes the workflow's own script rather than a copy of its patterns, so inverting a blocking branch is caught even when its regexes are untouched.\n",
     "title": "An unclassified review failure blocks the merge"
   },
-  "shardHash": "eaa7b9ffb443318b0f60a0d918d4005cf115dc1a1de73ec9bc109fb1ead386ab",
+  "shardHash": "123f56c61671833da2adb8eb0f7a9f0ed12e21c2285a02a0c49b4bcbd9535fe7",
   "specVersion": "1.11.0"
 }

@@ -112,7 +112,7 @@
       "contentHash": "430ad2aa44ddd3a7658a5f6a50951ab8433a8785ea0b698a032ebfd8bcf66eb2"
     },
     "CLAUDE.md": {
-      "contentHash": "9f078177cb797c0ecc815e3d35a8d7a11d4fe8a8a9615d8a2c6300baff580600"
+      "contentHash": "98101dab65e0ea766a6d8b6c0d7ab17763eb75a4a36fe366e951d9867b7afc31"
     },
     "Makefile": {
       "contentHash": "12bf1373a48a515817a961daa14994ad74479a23772c75ddd157937cacddf15e"
@@ -274,7 +274,7 @@
       "contentHash": "b0d8636ff4890e8c104341badaad6883c4d8254cf4ee3060186bd7d5b2cdd81e"
     },
     "supply-chain/config.toml": {
-      "contentHash": "82923f9c586fb0db013604b598af95cd1be5b13c2f57a42bf73a20b63b4cd0e1"
+      "contentHash": "4c155f02383f509ddf4f1ad306e88b94d374c8b5abaf2f2537c80824c7ef8209"
     },
     "supply-chain/imports.lock": {
       "contentHash": "7d66cc9e84c4611fff1205b0dec6fbe13a4571d20aabd64beada7a81f4d37169"

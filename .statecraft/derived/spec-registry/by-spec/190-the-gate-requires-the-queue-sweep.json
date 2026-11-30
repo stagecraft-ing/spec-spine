@@ -19,7 +19,7 @@
     "risk": "low",
     "sectionDigests": {
       "1-purpose": "b00fd4da1539db34531df1ae622823d14767c50c2e73027abdffe94399486230",
-      "190-the-carried-gate-line-names-the-queue-sweep": "5e038be47772f7ebfe42518466ca082838f8d2a15312640e2410a52ca2b02bef",
+      "190-the-carried-gate-line-names-the-queue-sweep": "b0b28e3f9f203f7797a6bc8c53ffdd1610b1d104a288e1645c3b3984af05615a",
       "2-territory": "383a7fb247c4fb38358217ed20e19a513abc3d7c4ee5b506494e163ee25218bd",
       "3-1-187-s-block-is-carried": "9434274b4c08926a7bac1356d3a8b327baa30973598fecd59dd5b1f3797e060c",
       "3-2-the-gate-line-names-seven-jobs": "a8fd8bfd19419a7fef63be7bcb3f03e14859dc44d0ff2012da4ff8e1ff4c29ed",
@@ -27,7 +27,7 @@
       "3-behavior": "a4f3db109e5ed55573323af21525b62eb64712c62e2a52839327e0ee07465212",
       "4-out-of-scope": "d9f7378814422e24256fafa10c9290bb8aea0356334f1a24b21192279603b845",
       "5-resolved-decisions": "24b50be579b26298d04965f672b05a69e87648ae1779f9e5356e5b0c9b120815",
-      "verification": "ab4f4da54303cf725f907e02d2f1c6019c6d222dd0c5406d28f23aeb78fb13e1"
+      "verification": "9a75ac4c0a6b0583954e32090dce567151b3355eb980b181f892cf922763e26e"
     },
     "sectionHeadings": [
       "190: The carried gate line names the queue sweep",
@@ -46,6 +46,6 @@
     "summary": "Spec 157 added `affected-acceptance` to `ci-gate`'s `needs:` in `statecraft-ci.yml`, as its section 3.1 requires. Spec 187's carried block, which is the plan of 156, 091, 094, 124, 134 and 135, still asserts the six-job list byte for byte, so all seven plans fail at the same command on `main` since 157 merged, and every queued change that selects them is refused. This spec holds 187's block, carries it byte-identical, and replaces that one line with the seven-job list 157 made true.\n",
     "title": "The carried gate line names the queue sweep"
   },
-  "shardHash": "fd5264a62e9ab5262ebb9441a4b7461028cf7239c8c7430bde1207db304e8003",
+  "shardHash": "cafe2753bc12e58eb837d94c1b0ce84d38619278d512a1fa58c6ed6dccb90593",
   "specVersion": "1.11.0"
 }
