@@ -1082,3 +1082,161 @@ fn a_frontmatter_comment_is_not_the_title_heading() {
     );
     assert!(l013(tmp.path()).is_empty(), "{:?}", l013(tmp.path()));
 }
+
+// ---- Spec 217: `L-019`, acceptance that names a pin as a literal ----
+
+/// A spec whose `## Verification` block holds `commands`, with `extra`
+/// frontmatter lines (an `amends` edge, for the held-block case).
+fn spec_with_acceptance(id: &str, extra: &str, commands: &[&str]) -> String {
+    format!(
+        "---\nid: \"{id}\"\ntitle: \"T\"\nstatus: approved\ncreated: \"2026-11-30\"\n\
+         summary: \"s\"\nestablishes:\n  - \"src/{id}.rs\"\n{extra}---\n# {id}\n## body\n\n\
+         ## Verification\n\n```verify:cli\n# a comment naming 0.32.0 is not a command\n{}\n```\n",
+        commands.join("\n")
+    )
+}
+
+/// A repository pinned three ways: toolchain 1.100.1, engine 0.32.0, and a
+/// workspace at 0.33.0.
+fn pinned(root: &Path) -> Config {
+    write(
+        root,
+        "rust-toolchain.toml",
+        "[toolchain]\nchannel = \"1.100.1\"\n",
+    );
+    write(
+        root,
+        "Cargo.toml",
+        "[workspace]\nmembers = []\n[workspace.package]\nversion = \"0.33.0\"\n",
+    );
+    load_config("[meta]\nrequired_version = \"=0.32.0\"\n").unwrap()
+}
+
+fn l019(cfg: &Config, root: &Path) -> Vec<spec_spine_types::Violation> {
+    spec_spine_core::lint(cfg, root)
+        .unwrap()
+        .violations
+        .into_iter()
+        .filter(|v| v.code == "L-019")
+        .collect()
+}
+
+#[test]
+fn l019_names_each_pin_an_acceptance_block_states_as_a_literal() {
+    let tmp = tempfile::tempdir().unwrap();
+    let cfg = pinned(tmp.path());
+    write(
+        tmp.path(),
+        "specs/001-pins/spec.md",
+        &spec_with_acceptance(
+            "001-pins",
+            "",
+            &[
+                "grep -q '^required_version = \"=0.32.0\"$' spec-spine.toml",
+                "grep -qE '^answers +spec-spine 0\\.32\\.0$' out.txt",
+                "grep -q 'channel = \"1.100.1\"' rust-toolchain.toml",
+                "tool --version | grep -qx 'tool 0.33.0'",
+            ],
+        ),
+    );
+    let found = l019(&cfg, tmp.path());
+    assert_eq!(found.len(), 3, "one diagnostic per pin: {found:?}");
+    assert!(found.iter().all(|v| v.severity == Severity::Info));
+    let text: Vec<&str> = found.iter().map(|v| v.message.as_str()).collect();
+    assert!(
+        text.iter()
+            .any(|m| m.contains("the engine pin ('0.32.0')") && m.contains("2 command(s)"))
+    );
+    assert!(
+        text.iter()
+            .any(|m| m.contains("the toolchain channel ('1.100.1')"))
+    );
+    assert!(
+        text.iter()
+            .any(|m| m.contains("the package version ('0.33.0')"))
+    );
+}
+
+#[test]
+fn l019_is_silent_for_agreement_and_for_near_miss_tokens() {
+    let tmp = tempfile::tempdir().unwrap();
+    let cfg = pinned(tmp.path());
+    write(
+        tmp.path(),
+        "specs/001-agree/spec.md",
+        &spec_with_acceptance(
+            "001-agree",
+            "",
+            &[
+                // Agreement: the value is read from its source, never written.
+                "sh -c 'test \"$(tool --version)\" = \"tool $(read-version Cargo.toml)\"'",
+                // Longer and shorter numbers are other versions.
+                "echo 10.32.0 0.32.01 0.32.0.1 1.100.10 21.100.1",
+                "grep -q '^rust-version = \"1.90\"$' Cargo.toml",
+            ],
+        ),
+    );
+    assert!(l019(&cfg, tmp.path()).is_empty());
+}
+
+#[test]
+fn l019_judges_the_block_that_runs() {
+    let tmp = tempfile::tempdir().unwrap();
+    let cfg = pinned(tmp.path());
+    // 001's block names the pin and is held by 002, so it never runs; 002's
+    // carried block reads the pin instead. 003 is retired with a literal.
+    write(
+        tmp.path(),
+        "specs/001-old/spec.md",
+        &spec_with_acceptance("001-old", "", &["grep -q '=0.32.0' spec-spine.toml"]),
+    );
+    write(
+        tmp.path(),
+        "specs/002-carries/spec.md",
+        &spec_with_acceptance(
+            "002-carries",
+            "amends:\n  - \"001-old\"\namends_verification:\n  - \"001-old\"\n",
+            &["sh -c 'test -n \"$(read-pin spec-spine.toml)\"'"],
+        ),
+    );
+    write(
+        tmp.path(),
+        "specs/003-gone/spec.md",
+        &spec_with_acceptance("003-gone", "", &["grep -q '=0.32.0' spec-spine.toml"])
+            .replace("status: approved", "status: retired"),
+    );
+    assert!(l019(&cfg, tmp.path()).is_empty());
+
+    // The same literal in the holder is reported, once, against the holder.
+    write(
+        tmp.path(),
+        "specs/002-carries/spec.md",
+        &spec_with_acceptance(
+            "002-carries",
+            "amends:\n  - \"001-old\"\namends_verification:\n  - \"001-old\"\n",
+            &["grep -q '=0.32.0' spec-spine.toml"],
+        ),
+    );
+    let found = l019(&cfg, tmp.path());
+    assert_eq!(found.len(), 1, "{found:?}");
+    assert!(found[0].message.contains("'002-carries'"));
+}
+
+#[test]
+fn l019_is_silent_where_nothing_is_pinned() {
+    let tmp = tempfile::tempdir().unwrap();
+    // No toolchain file, no engine pin, no manifest; and a channel that is a
+    // name rather than a number pins nothing either.
+    write(
+        tmp.path(),
+        "specs/001-pins/spec.md",
+        &spec_with_acceptance("001-pins", "", &["echo 0.32.0 1.100.1 stable"]),
+    );
+    assert!(l019(&Config::default(), tmp.path()).is_empty());
+    write(
+        tmp.path(),
+        "rust-toolchain.toml",
+        "[toolchain]\nchannel = \"stable\"\n",
+    );
+    assert!(l019(&Config::default(), tmp.path()).is_empty());
+}
