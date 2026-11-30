@@ -60,9 +60,9 @@ never a moving channel such as `stable`, so a build is reproducible from the
 commit. The pin moves to the newest stable release when one is published.
 The move is one change: the channel, the documents that name it, and any
 fix the new release's `clippy -D warnings` or `fmt --check` requires. It
-needs no new spec: where the move edits nothing but the channel it is a pin
-move (spec 214), and where it requires a source fix that fix is declared by
-whoever makes it.
+needs no new spec: where the move edits nothing but the channel, no spec's
+unit changes (D-3), and where it requires a source fix that fix is declared
+by whoever makes it.
 
 On the day this is filed the newest stable release is 1.100.1.
 
