@@ -1742,7 +1742,7 @@ fn compose(view: &View<'_>, checked: &[Checked]) -> Result<BTreeMap<String, Imag
                 Edit::Frontmatter { key, line } => additions.push((key, line)),
             }
         }
-        replaces.sort_by(|a, b| b.0.cmp(&a.0));
+        replaces.sort_by_key(|r| std::cmp::Reverse(r.0));
         for (start, end, content) in replaces {
             let lines: Vec<&str> = after.split_inclusive('\n').collect();
             let mut next: String = lines[..start.saturating_sub(1).min(lines.len())].concat();
