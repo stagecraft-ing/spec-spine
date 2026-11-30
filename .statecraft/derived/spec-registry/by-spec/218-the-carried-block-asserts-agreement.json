@@ -22,14 +22,14 @@
     "sectionDigests": {
       "1-purpose": "696ca01ec6417815489cfd74aee945b7d4df6439e86576742cec29d4d3a06c66",
       "2-territory": "02d49f6d9a61007aabde6fabbafc9d1d418614a00ceff58427e6e9792561074a",
-      "218-the-carried-block-asserts-agreement": "375a6cd0b69ad347c353ae6e1bcca06262ad6ed32a4e76686a10ed423da66891",
+      "218-the-carried-block-asserts-agreement": "e6ded7af92b02228690fecee0cec73b87776c999e907b1b0b7044594a716cffa",
       "3-1-what-each-restated-command-asserts": "55b5204502c267fe88718c00246c5e5f82562590d810d77ef63ce3a8c8b1ee72",
       "3-2-acceptance-amends-211-3-2": "dabf2a215bcd8a6c5353150fca4ba173d8a9f6bb561180097d2ad4bd9269a456",
       "3-3-what-a-later-move-does": "e464f5ef8226b5243d72227f901d25bbc7f455a6c02055169e3604b37434bd1f",
       "3-behavior": "2aaf90483d52d9c3f3e5ed528469e53307cc3a5e4764d282ba9cb9da273dfe0d",
       "4-out-of-scope": "656aaf129ad9aee67f4184bc25d22a5a711b25816731cab8fca8843ca50ec7da",
       "5-resolved-decisions": "f37abad153f7ee117dd6f3277330c7e53f0125156bba32bef31e5e76290fa427",
-      "verification": "54b3436da5170737f00f47f1778b5c59840a50225160332a78bfedc7046f9492"
+      "verification": "9aa5c42d8b8bad7136446d38c5989a4f4c225f8dda1a0ce81e816c193f75b3fa"
     },
     "sectionHeadings": [
       "218: The carried block asserts agreement",
@@ -48,6 +48,6 @@
     "summary": "Spec 211 holds an acceptance block carried through fourteen predecessors, and eight of its commands write a value that moves: the engine version four times, the environment's recorded version once, and the profile revision and identity three times. Each release and each profile adoption has been a spec that carried the block to change those numbers. This spec carries the block once more and restates each of them as an agreement between the files that state the value, so the next move leaves the block true.\n",
     "title": "The carried block asserts agreement, so a pin move carries nothing"
   },
-  "shardHash": "25874d93363f2128877ba20edae596cb70d7ad0e2ad1b3e58bc8f362457623e2",
+  "shardHash": "ed327cbc06582408fe46259521b2d62ce1a6348fb9bd53c5b1faf53eaf3dc3a3",
   "specVersion": "1.11.0"
 }
