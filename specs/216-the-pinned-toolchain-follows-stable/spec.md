@@ -1,7 +1,7 @@
 ---
 id: "216-the-pinned-toolchain-follows-stable"
 title: "The pinned toolchain follows the newest stable release"
-status: draft
+status: approved
 kind: "tooling"
 created: "2026-11-29"
 implementation: complete
@@ -108,6 +108,13 @@ be a hashed input (L-008), and the hashed-input list lives in
 other change. Claiming the file is therefore two further pull requests (the
 policy entry, then the claim), and they buy nothing this spec needs: the
 rule is stated, and its acceptance runs whenever the file changes.
+
+**2026-11-30: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 
