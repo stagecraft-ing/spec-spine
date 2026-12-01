@@ -117,8 +117,10 @@ pub use coverage::{
 pub use delta::{delta, tree_config};
 pub use dep_only::{
     CARGO_DEPENDENCY_TABLES, DEPENDENCY_TABLES, FileContents, cargo_dependency_only_change,
-    dependency_only_change, dependency_only_waiver, is_cargo_toml, is_dependency_manifest,
-    is_package_json, is_workflow_yaml, workflow_dependency_only_change,
+    dependency_only_change, dependency_only_waiver, engine_pin_only_change, is_cargo_toml,
+    is_dependency_manifest, is_engine_config, is_package_json, is_rust_toolchain, is_vet_config,
+    is_workflow_yaml, toolchain_channel_only_change, vet_exemption_versions_only_change,
+    workflow_dependency_only_change,
 };
 pub use diagnostics::{
     AttributedDiagnostic, CheckReport, DiagnosticCounts, IndexCheckReport, RegistryCheckReport,

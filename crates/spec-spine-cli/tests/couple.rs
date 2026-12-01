@@ -564,6 +564,158 @@ fn workflow_uses_bump_auto_waives() {
     );
 }
 
+// ===== spec 214: pin files =====
+
+const PIN_TOOLCHAIN: &str = "[toolchain]\nchannel = \"1.92.0\"\ncomponents = [\"clippy\"]\n";
+const PIN_VET: &str = "[cargo-vet]\nversion = \"0.10\"\n\n[[exemptions.serde]]\n\
+                       version = \"1.0.0\"\ncriteria = \"safe-to-deploy\"\n";
+const PIN_ENGINE: &str = "[meta]\nrequired_version = \">=0.1.0\"\n\n\
+                          [coupling]\nauto_waive_dependency_only = true\n";
+
+/// The cargo fixture plus the three pin files spec 214 names, each claimed by
+/// a spec, so each one's change is a `C-001` candidate rather than a path the
+/// gate never looks at.
+fn setup_pins(root: &Path) {
+    setup_cargo(root, true);
+    write(root, "spec-spine.toml", PIN_ENGINE);
+    write(root, "rust-toolchain.toml", PIN_TOOLCHAIN);
+    write(root, "supply-chain/config.toml", PIN_VET);
+    write(
+        root,
+        "specs/002-pins/spec.md",
+        "---\nid: \"002-pins\"\ntitle: \"Pins\"\nstatus: approved\ncreated: \"2026-06-09\"\n\
+         summary: \"s\"\nestablishes:\n  - \"rust-toolchain.toml\"\n  - \"spec-spine.toml\"\n  \
+         - \"supply-chain/config.toml\"\n---\n# 002-pins\n## body\n",
+    );
+    git_in(root, &["init", "-q"]);
+    refresh(root);
+    git_in(root, &["add", "-A"]);
+    git_in(root, &["commit", "-q", "-m", "base"]);
+}
+
+/// Spec 214 3.4: one change moves a dependency, its vet exemption, the
+/// toolchain channel and the engine pin, and no spec changes.
+#[test]
+fn a_pin_move_across_every_class_auto_waives() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    setup_pins(root);
+
+    write(
+        root,
+        "crate-a/Cargo.toml",
+        "[package]\nname = \"crate-a\"\nversion = \"0.1.0\"\n\
+         [package.metadata.spec-spine]\nspec = \"001-a\"\n\
+         [dependencies]\nserde = \"1.0.5\"\n",
+    );
+    write(
+        root,
+        "supply-chain/config.toml",
+        &PIN_VET.replace("1.0.0", "1.0.5"),
+    );
+    write(
+        root,
+        "rust-toolchain.toml",
+        &PIN_TOOLCHAIN.replace("1.92.0", "1.100.1"),
+    );
+    write(
+        root,
+        "spec-spine.toml",
+        &PIN_ENGINE.replace(">=0.1.0", ">=0.2.0"),
+    );
+    refresh(root);
+    git_in(root, &["add", "-A"]);
+    git_in(root, &["commit", "-q", "-m", "pins"]);
+
+    let out = couple_git(root);
+    assert_eq!(code(&out), 0, "{}", String::from_utf8_lossy(&out.stderr));
+    assert!(
+        String::from_utf8_lossy(&out.stdout).contains("auto-waived"),
+        "stdout: {}",
+        String::from_utf8_lossy(&out.stdout)
+    );
+}
+
+/// Spec 214 3.5: each pin file refuses the waiver for anything but its pin.
+#[test]
+fn a_pin_file_edit_that_is_not_a_pin_move_still_drifts() {
+    let cases: [(&str, &str, String); 3] = [
+        (
+            "a vet criteria change",
+            "supply-chain/config.toml",
+            PIN_VET.replace("safe-to-deploy", "safe-to-run"),
+        ),
+        (
+            "a toolchain component change",
+            "rust-toolchain.toml",
+            PIN_TOOLCHAIN.replace("clippy", "miri"),
+        ),
+        (
+            "a coupling key beside the pin",
+            "spec-spine.toml",
+            format!("{PIN_ENGINE}require_ownership = false\n"),
+        ),
+    ];
+    for (what, path, head) in cases {
+        let tmp = tempfile::tempdir().unwrap();
+        let root = tmp.path();
+        setup_pins(root);
+        write(root, path, &head);
+        refresh(root);
+        git_in(root, &["add", "-A"]);
+        git_in(root, &["commit", "-q", "-m", "edit"]);
+
+        let out = couple_git(root);
+        assert_eq!(
+            code(&out),
+            1,
+            "{what} must refuse the auto-waiver: {}",
+            String::from_utf8_lossy(&out.stdout)
+        );
+    }
+}
+
+/// Spec 214 D-2: a refreshed imported-audit record is not a pin move.
+#[test]
+fn an_imports_lock_change_refuses_the_waiver() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = tmp.path();
+    setup_cargo(root, true);
+    write(root, "supply-chain/config.toml", PIN_VET);
+    write(
+        root,
+        "supply-chain/imports.lock",
+        "# cargo-vet imports lock\n",
+    );
+    write(
+        root,
+        "specs/002-pins/spec.md",
+        "---\nid: \"002-pins\"\ntitle: \"Pins\"\nstatus: approved\ncreated: \"2026-06-09\"\n\
+         summary: \"s\"\nestablishes:\n  - \"supply-chain/\"\n---\n# 002-pins\n## body\n",
+    );
+    git_in(root, &["init", "-q"]);
+    refresh(root);
+    git_in(root, &["add", "-A"]);
+    git_in(root, &["commit", "-q", "-m", "base"]);
+
+    write(
+        root,
+        "supply-chain/config.toml",
+        &PIN_VET.replace("1.0.0", "1.0.5"),
+    );
+    write(
+        root,
+        "supply-chain/imports.lock",
+        "# cargo-vet imports lock\n[[audits.mozilla.audits.serde]]\n",
+    );
+    refresh(root);
+    git_in(root, &["add", "-A"]);
+    git_in(root, &["commit", "-q", "-m", "refresh"]);
+
+    let out = couple_git(root);
+    assert_eq!(code(&out), 1, "{}", String::from_utf8_lossy(&out.stdout));
+}
+
 /// Spec 060 3.4's companion: the other direction, on the same fixture.
 ///
 /// Without it the suite proves only that the projection is permissive, not
