@@ -85,8 +85,8 @@
       }
     ],
     "specId": "216-the-pinned-toolchain-follows-stable",
-    "specStatus": "draft"
+    "specStatus": "approved"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "2976fca20d9810f7f0941a5879ef6a039ffe8ee0ea8292a0d549b2ba80d147b9"
+  "shardHash": "5ef79f3cace5b892de6cc7a633902006ca0bdb7aa27d17717083974d88639096"
 }

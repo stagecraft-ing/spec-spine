@@ -1,7 +1,7 @@
 ---
 id: "218-the-carried-block-asserts-agreement"
 title: "The carried block asserts agreement, so a pin move carries nothing"
-status: draft
+status: approved
 implementation: complete
 kind: tooling
 created: "2026-11-30"
@@ -109,6 +109,13 @@ unchanged comparison line asserts the value.
 **D-4 (2026-11-30): owner items.** The owner directed on 2026-11-29 that a
 pin move stop requiring a carrying spec. Replacing acceptance is reserved to
 the owner, and ratification remains the owner's act.
+
+**2026-11-30: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 ---
 id: "217-acceptance-that-names-a-pin-is-reported"
 title: "Acceptance that names a pin as a literal is reported"
-status: draft
+status: approved
 kind: "tooling"
 created: "2026-11-30"
 implementation: complete
@@ -156,6 +156,13 @@ first.** Spec 051's acceptance runs `lint --fail-on-info` here, and the
 diagnostic reports spec 211's block. The merge queue refused this change for
 that reason on 2026-11-30. The change that restates the block merges before
 this one, after which the corpus has no finding.
+
+**2026-11-30: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 
