@@ -1,7 +1,7 @@
 ---
 id: "214-a-pin-move-is-mechanical"
 title: "A pin move is mechanical: the toolchain, the engine pin and vet exemption versions self-clear"
-status: draft
+status: approved
 kind: "tooling"
 created: "2026-11-29"
 implementation: complete
@@ -203,6 +203,13 @@ which `AGENTS.md` reserves to the owner. The owner directed the work on
 2026-11-29; ratification remains the owner's act. The change reaches this
 repository's own gate only when a release carries it and the engine pin
 moves, because the managed gate runs the pinned release.
+
+**2026-12-01: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 

@@ -136,8 +136,8 @@
       }
     ],
     "specId": "214-a-pin-move-is-mechanical",
-    "specStatus": "draft"
+    "specStatus": "approved"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "df444b08f06a8deac6846ab3d40761cc1721ae6452bd8089612f6626be7b929b"
+  "shardHash": "8e941de5393ab17e154a81a9a4e9b770aa62af522c03deddbfe1dec755b06ab9"
 }
