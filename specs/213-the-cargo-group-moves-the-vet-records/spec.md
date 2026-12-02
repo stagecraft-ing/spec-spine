@@ -102,27 +102,46 @@ the pins and the lock; this spec moves the records and the acceptance that
 pass on the tree it lands on. The exemption assertions fail on `75fc45ba`,
 the `main` #537 produced.
 
+**D-3 (2026-12-02): the acceptance asserts agreement, not the versions.**
+The block first asserted nine literal versions, so the next cargo group
+would fail it and need a spec that carries it, as #537 did to 205. It now
+holds for any later version: the `serde-saphyr` pin is exact and the lock
+carries that version alone, and each crate this spec touches is exempted
+at versions the lock carries and no other, so a stale exemption fails. A
+locked version an imported audit covers needs no exemption and none is
+asserted. Section 3 keeps the versions as the record of what moved. 215
+D-2 and spec 218 are the precedent.
+
+**D-4 (2026-12-02): `proc-macro2` 1.0.107 is exempted rather than audited
+or held back.** Its 1.0.106 was covered by an imported audit and the
+refreshed imports do not yet cover 1.0.107. Holding the lock at 1.0.106
+would split #537's group, and a local audit is out of scope (section 4).
+The exemption is at `safe-to-deploy` and is removed by its own change once
+an imported audit covers the locked version (200 section 4).
+
 ## Verification
 
 ```verify:cli
-# ---- carried for 205-the-yaml-reader-takes-serde-saphyr-2 (amends_verification); the pin and the three exemptions move to 2.2.0 (213 3.1, 3.2) ----
-# 3.1: the pin is exact at 2.2.0 and the locked tree carries 2.2.0 only.
-grep -qF 'serde-saphyr = { version = "=2.2.0", default-features = false, features = ["deserialize"] }' Cargo.toml
+# ---- carried for 205-the-yaml-reader-takes-serde-saphyr-2 (amends_verification); restated as agreement (213 D-3) ----
+# 3.1: the pin is exact, and the locked tree carries that version only.
+grep -qE '^serde-saphyr = \{ version = "=[0-9]+\.[0-9]+\.[0-9]+", default-features = false, features = \["deserialize"\] \}$' Cargo.toml
 test "$(grep -c '^name = "serde-saphyr"$' Cargo.lock)" = 1
-grep -A1 '^name = "serde-saphyr"$' Cargo.lock | grep -qxF 'version = "2.2.0"'
+sh -c 'test "version = \"$(sed -n '\''s/^serde-saphyr = { version = "=\([0-9.]*\)".*/\1/p'\'' Cargo.toml)\"" = "$(grep -A1 '\''^name = "serde-saphyr"$'\'' Cargo.lock | sed -n 2p)"'
 # 3.2: the reader sets the policy, not the deprecated boolean.
 grep -qF 'options.non_finite_float_policy = serde_saphyr::NonFiniteFloatPolicy::Reject;' crates/spec-spine-types/src/yaml.rs
 sh -c '! grep -qF reject_non_finite_typeless_float crates/spec-spine-types/src/yaml.rs'
 cargo test -p spec-spine-types --locked --test yaml_parity
-# 3.3: the exemptions name the new versions.
-grep -A1 '^\[\[exemptions\.serde-saphyr\]\]$' supply-chain/config.toml | grep -qxF 'version = "2.2.0"'
-grep -A1 '^\[\[exemptions\.granit-parser\]\]$' supply-chain/config.toml | grep -qxF 'version = "2.2.0"'
-grep -A1 '^\[\[exemptions\.sha2\]\]$' supply-chain/config.toml | grep -qxF 'version = "0.11.1"'
+# 3.3: each crate is exempted, and every version exempted is a version the lock carries.
+sh -c 'a="$(grep -A1 '\''^name = "serde-saphyr"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.serde-saphyr\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "granit-parser"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.granit-parser\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "sha2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.sha2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
 # ---- 213 ----
-# 3.2: the other exemptions name the locked versions (the supply-chain job runs cargo vet itself).
-grep -A1 '^\[\[exemptions\.tree-sitter\]\]$' supply-chain/config.toml | grep -qxF 'version = "0.27.2"'
-grep -A1 '^\[\[exemptions\.clap\]\]$' supply-chain/config.toml | grep -qxF 'version = "4.6.9"'
-grep -A1 '^\[\[exemptions\.clap_derive\]\]$' supply-chain/config.toml | grep -qxF 'version = "4.6.9"'
-grep -A1 '^\[\[exemptions\.syn\]\]$' supply-chain/config.toml | grep -qxF 'version = "3.0.10"'
-grep -A1 '^\[\[exemptions\.proc-macro2\]\]$' supply-chain/config.toml | grep -qxF 'version = "1.0.107"'
+# 3.2: the other exemptions agree with the lock the same way (the supply-chain job runs cargo vet itself).
+sh -c 'a="$(grep -A1 '\''^name = "tree-sitter"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.tree-sitter\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "clap"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "clap_derive"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap_derive\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "syn"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.syn\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "proc-macro2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+# 3.2: every proc-macro2 exemption is at safe-to-deploy.
+sh -c 'test "$(grep -c '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml)" = "$(grep -A2 '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml | grep -cxF '\''criteria = "safe-to-deploy"'\'')"'
 ```
