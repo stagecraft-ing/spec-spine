@@ -84,8 +84,8 @@
       }
     ],
     "specId": "213-the-cargo-group-moves-the-vet-records",
-    "specStatus": "draft"
+    "specStatus": "approved"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "39ba6a36ac62b28b67086cbf92f9723b9da76446d30ccc751ffc3efb387c7de5"
+  "shardHash": "edcdfba0188c008a836ac013b0068373529d61b64dfa05977a25c0970c5d479b"
 }
