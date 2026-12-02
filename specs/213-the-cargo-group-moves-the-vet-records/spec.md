@@ -1,7 +1,7 @@
 ---
 id: "213-the-cargo-group-moves-the-vet-records"
 title: "The cargo group moves the vet records and 205's pin"
-status: draft
+status: approved
 kind: "tooling"
 created: "2026-11-27"
 implementation: complete
@@ -118,6 +118,13 @@ refreshed imports do not yet cover 1.0.107. Holding the lock at 1.0.106
 would split #537's group, and a local audit is out of scope (section 4).
 The exemption is at `safe-to-deploy` and is removed by its own change once
 an imported audit covers the locked version (200 section 4).
+
+**2026-12-02: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 
