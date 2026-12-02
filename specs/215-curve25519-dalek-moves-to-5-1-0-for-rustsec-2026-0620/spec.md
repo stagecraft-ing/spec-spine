@@ -1,7 +1,7 @@
 ---
 id: "215-curve25519-dalek-moves-to-5-1-0-for-rustsec-2026-0620"
 title: "curve25519-dalek moves to 5.1.0 for RUSTSEC-2026-0620"
-status: draft
+status: approved
 kind: "tooling"
 created: "2026-11-29"
 implementation: complete
@@ -69,6 +69,13 @@ their blocks and needs a spec that carries them. The block below holds for
 any later version: one lock entry, one exemption, the two agree, the
 criteria are unchanged, and the refused version is absent. The advisory
 check itself is the required jobs', which read the live database.
+
+**2026-12-02: ratification.** This pull request flips the spec from
+`draft` to `approved`. The flip takes effect only through the owner's
+approval of the `review-exception` environment on this pull request's run,
+which the gate enforces and which is the ratification of record.
+This entry records that mechanism; it is not itself evidence of the
+approval.
 
 ## Verification
 

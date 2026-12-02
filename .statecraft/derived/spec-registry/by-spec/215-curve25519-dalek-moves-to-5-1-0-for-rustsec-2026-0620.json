@@ -29,12 +29,12 @@
     "sectionDigests": {
       "1-purpose": "358d10ea8a5612e9daf93b940b2bb19f89f817f40dfde7bb661e03fce8265b8f",
       "2-territory": "e079e268e689569138354d410dbc9670c68d5e2733b67b34df9ec9c9552f11fc",
-      "215-curve25519-dalek-moves-to-5-1-0-for-rustsec-2026-0620": "e3ef007fc8d0d8ce74d2727ae037362061b008f9ecfc75949ff5f06920aa5286",
+      "215-curve25519-dalek-moves-to-5-1-0-for-rustsec-2026-0620": "eb0b0aa7c62e3d83d41fc87b2758eeb55369fcd1bfccabeaa7e1ff251da0e98a",
       "3-1-the-lock": "b415d54de0dbcb615dc35083eca181afeb390a86e8fca09a9109705abd6350b0",
       "3-2-the-vet-exemption-follows-the-version": "3284e539722f1ae68396ecf400582fbed1091dcf9643c8a75c4997be83d7868d",
       "3-behavior": "ef386db0ffab4f178728f81023b702d0a7310f812896acd1cdc9e5f37b06564c",
       "4-out-of-scope": "c5f5755c6eda95729470c50a58f377d8402075ca3953d7d35edfd0fe5b85366d",
-      "5-resolved-decisions": "b7a8dc3b39317526552518112b142255afd8da706faf65f32b0a90a76a11db61",
+      "5-resolved-decisions": "2144dd13423e3c508b7266ce3e654b2eda1f3a1046896243dd7b493c380220cf",
       "verification": "a4b6aed4a59e5cf0f59465627c0da37727a6d1b76590f4026cbb6dc40f8f19be"
     },
     "sectionHeadings": [
@@ -49,10 +49,10 @@
       "Verification"
     ],
     "specPath": "specs/215-curve25519-dalek-moves-to-5-1-0-for-rustsec-2026-0620/spec.md",
-    "status": "draft",
+    "status": "approved",
     "summary": "The required `supply-chain` and `cargo-deny` jobs refuse `main`'s locked tree: RUSTSEC-2026-0620 names `curve25519-dalek` 5.0.0, which `ed25519-dalek` pulls into `spec-spine-cli`. This spec moves the lock to 5.1.0, the semver-compatible fix, and moves the crate's `cargo vet` exemption with it at unchanged criteria, as spec 212 did for `rustix`. Its acceptance asserts that the lock and the exemption agree and that the refused version is gone, not the literal fixed version.\n",
     "title": "curve25519-dalek moves to 5.1.0 for RUSTSEC-2026-0620"
   },
-  "shardHash": "5544558bfdaaad7f9a0063dda77b05c4a0b61a1bf07bb1f6a26b86325ec48d57",
+  "shardHash": "c75bf34587388da685c290e3e53e791125f3bee553c71cb07cc5d83eec65850f",
   "specVersion": "1.11.0"
 }
