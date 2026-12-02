@@ -35,8 +35,8 @@
       }
     ],
     "specId": "215-curve25519-dalek-moves-to-5-1-0-for-rustsec-2026-0620",
-    "specStatus": "draft"
+    "specStatus": "approved"
   },
   "schemaVersion": "1.3.0",
-  "shardHash": "5544558bfdaaad7f9a0063dda77b05c4a0b61a1bf07bb1f6a26b86325ec48d57"
+  "shardHash": "c75bf34587388da685c290e3e53e791125f3bee553c71cb07cc5d83eec65850f"
 }
