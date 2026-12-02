@@ -63,13 +63,13 @@
     "sectionDigests": {
       "1-purpose": "59b1490834afe55c5ebb0d11a2005e6a8a65cbcb87b9482c2e6101c3ff511b4c",
       "2-territory": "67dc76fd6c434ddd5f82259d00f4fff5d263d816239c2b7d9337a2cffa695f7f",
-      "213-the-cargo-group-moves-the-vet-records-and-205-s-pin": "1c09a000941cd051821ccad6e19cd5dfaa3fdd1675e6460b25a4ca1319dfd59a",
+      "213-the-cargo-group-moves-the-vet-records-and-205-s-pin": "65996eb3d85fd760b40b2dc92f3130814cd5501a537d046625bc5dc0f0d5ad32",
       "3-1-the-pin-is-2-2-0-amends-205-3-1": "ffb2237973e654c63217dd90088bb4cdbf2b3ba076dcf47109451f973044feff",
       "3-2-the-vet-records-follow-the-versions-amends-205-3-3": "f8ac55442bb31df91923dd38e324fbaca25a7d375dbb3cf44c2d5d5304b39e90",
       "3-behavior": "8d5d8a25cc00c1fa04946ed7166e87a47834ef86cc7fb002003a60945254aec9",
       "4-out-of-scope": "6d3b25a9bc464e1a89d7c7e648f3205c9fe9f48702a645cc2f67fbfde5052b21",
-      "5-resolved-decisions": "dae8c39bd866a81c860a220f51f1ea8c3f8fd22ef4b8d52210d5d925c915a117",
-      "verification": "f0be579d202f55e9e53500dc5ee43fa6c77a32c0fcb2790bae9de76d795bc13d"
+      "5-resolved-decisions": "7b26f7eb93f480fe98501cd56c05a0f20cd698aa909c547e6f7af5609808751b",
+      "verification": "d4fc1aaab8a1bd0acfed2bd593807e6cd8359a553583d74091868a198a178c6e"
     },
     "sectionHeadings": [
       "213: The cargo group moves the vet records and 205's pin",
@@ -87,6 +87,6 @@
     "summary": "Dependabot's cargo group (#537) moved `serde-saphyr` and `granit-parser` to 2.2.0, `tree-sitter` to 0.27.2, and `clap`, `clap_derive`, `syn`, `proc-macro2` and `quote` by patch releases. It merged without moving the `cargo vet` records, so `cargo vet --locked` refused eight crates and the required `supply-chain` job failed on `main` and on every pull request. It also moved the exact `serde-saphyr` pin spec 205 asserts, so 205's acceptance failed at its first command. This spec moves the exemptions, refreshes the imported audits, and carries 205's acceptance at 2.2.0.\n",
     "title": "The cargo group moves the vet records and 205's pin"
   },
-  "shardHash": "11571d3459504342501375bcc97c78894f7213d1ca3c93056f571ccbac604452",
+  "shardHash": "39ba6a36ac62b28b67086cbf92f9723b9da76446d30ccc751ffc3efb387c7de5",
   "specVersion": "1.11.0"
 }

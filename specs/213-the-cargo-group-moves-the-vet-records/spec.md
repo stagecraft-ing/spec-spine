@@ -106,10 +106,11 @@ the `main` #537 produced.
 The block first asserted nine literal versions, so the next cargo group
 would fail it and need a spec that carries it, as #537 did to 205. It now
 holds for any later version: the `serde-saphyr` pin is exact and the lock
-carries that version alone, and each exemption this spec touches names
-exactly the versions the lock carries for its crate. Section 3 keeps the
-versions as the record of what moved. 215 D-2 and spec 218 are the
-precedent.
+carries that version alone, and each crate this spec touches is exempted
+at versions the lock carries and no other, so a stale exemption fails. A
+locked version an imported audit covers needs no exemption and none is
+asserted. Section 3 keeps the versions as the record of what moved. 215
+D-2 and spec 218 are the precedent.
 
 **D-4 (2026-12-02): `proc-macro2` 1.0.107 is exempted rather than audited
 or held back.** Its 1.0.106 was covered by an imported audit and the
@@ -130,17 +131,17 @@ sh -c 'test "version = \"$(sed -n '\''s/^serde-saphyr = { version = "=\([0-9.]*\
 grep -qF 'options.non_finite_float_policy = serde_saphyr::NonFiniteFloatPolicy::Reject;' crates/spec-spine-types/src/yaml.rs
 sh -c '! grep -qF reject_non_finite_typeless_float crates/spec-spine-types/src/yaml.rs'
 cargo test -p spec-spine-types --locked --test yaml_parity
-# 3.3: each exemption names every locked version of its crate, and no other.
-sh -c 'a="$(grep -A1 '\''^name = "serde-saphyr"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.serde-saphyr\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "granit-parser"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.granit-parser\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "sha2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.sha2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
+# 3.3: each crate is exempted, and every version exempted is a version the lock carries.
+sh -c 'a="$(grep -A1 '\''^name = "serde-saphyr"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.serde-saphyr\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "granit-parser"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.granit-parser\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "sha2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.sha2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
 # ---- 213 ----
 # 3.2: the other exemptions agree with the lock the same way (the supply-chain job runs cargo vet itself).
-sh -c 'a="$(grep -A1 '\''^name = "tree-sitter"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.tree-sitter\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "clap"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "clap_derive"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap_derive\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "syn"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.syn\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-sh -c 'a="$(grep -A1 '\''^name = "proc-macro2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$a" && test "$a" = "$b"'
-# 3.2: the exemptions this spec moved or added keep their criteria.
-grep -A2 '^\[\[exemptions\.proc-macro2\]\]$' supply-chain/config.toml | grep -qxF 'criteria = "safe-to-deploy"'
+sh -c 'a="$(grep -A1 '\''^name = "tree-sitter"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.tree-sitter\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "clap"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "clap_derive"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.clap_derive\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "syn"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.syn\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+sh -c 'a="$(grep -A1 '\''^name = "proc-macro2"$'\'' Cargo.lock | grep "^version" | sort)"; b="$(grep -A1 '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml | grep "^version" | sort)"; test -n "$b" && test -z "$(printf "%s\n" "$b" | grep -vxF -e "$a")"'
+# 3.2: every proc-macro2 exemption is at safe-to-deploy.
+sh -c 'test "$(grep -c '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml)" = "$(grep -A2 '\''^\[\[exemptions\.proc-macro2\]\]$'\'' supply-chain/config.toml | grep -cxF '\''criteria = "safe-to-deploy"'\'')"'
 ```
