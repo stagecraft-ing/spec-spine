@@ -332,7 +332,8 @@ that drops its flag, and that a planned `crate`, `module`, `symbol` or
 `section` needs a planned `file` or `directory` beside it for the written
 paths to be `fulfilled`. `docs/cli-reference.md` MUST name the class under
 `delta` and the member under `scope evaluate`. `docs/schema-versioning.md`
-MUST record both version moves.
+MUST record both version moves, each in its own entry that cites spec 219: the
+delta entry names `fulfilled`, and the read entry names the `planned` member.
 
 ### 3.7 Tests
 
@@ -359,6 +360,10 @@ spec's planned directory is `S-002`; a path nobody owns or plans is still
 In `crates/spec-spine-cli/tests/cli.rs`: the three candidates of section 1 at
 the verb, where the third reports no `authority`. In
 `crates/spec-spine-types/tests/dtos.rs`: both versions and the class token.
+
+Every test this spec adds is named with the prefix `spec219`, so the
+acceptance can count them: four in `delta.rs`, one per item above; three in
+`scope.rs`, one per case; one in `cli.rs`; one in `dtos.rs`.
 
 ## 4. Out of scope
 
@@ -446,6 +451,11 @@ sh -c 'cargo test -p spec-spine-core --locked --test scope -- spec219 2>&1 | gre
 sh -c 'cargo test -p spec-spine-cli --locked --test cli -- spec219 2>&1 | grep -q "test result: ok. 1 passed; 0 failed"'
 # 3.4, 3.5: the class token and both version moves.
 sh -c 'cargo test -p spec-spine-types --locked --test dtos -- spec219 2>&1 | grep -q "test result: ok. 1 passed; 0 failed"'
+# 3.6: the guidance, the verb reference, and one history entry per axis.
 grep -qF 'fulfilled' docs/cli-reference.md
+sh -c 'grep -F "scope evaluate --scope" docs/cli-reference.md | grep -qF "planned"'
 grep -qF 'fulfilled' docs/specify-first.md
+sh -c 'grep -F "spec 219" docs/schema-versioning.md | grep -qF "delta report"'
+sh -c 'test "$(grep -cF "spec 219" docs/schema-versioning.md)" -ge 2'
+grep -qF 'fulfilled' docs/schema-versioning.md
 ```

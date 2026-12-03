@@ -205,18 +205,18 @@
     "sectionDigests": {
       "1-purpose": "e45308b1852ea112cae2774e280ec872b8b104b3f86e37c4ca5a6f8fdb3ebacb",
       "2-territory": "162d9651ca51ae471607841847268641886851880f7221668bf365661a5b9cdd",
-      "219-writing-planned-territory-is-not-an-authority-change": "55b8714960a49b25021d55537ecc7b6b4b86d174f796caf221c45d64822b75b4",
+      "219-writing-planned-territory-is-not-an-authority-change": "522f54c526d4699950223ec02fcb6783ee8c9651d9627cf16201b5d47aaa08a0",
       "3-1-the-authored-form-does-not-change": "ed2a329bcb0f6c11cd7579c8f8c9447de2b1addfd4da99b4df5b18f835bc1cf7",
       "3-2-a-path-written-under-a-planned-claim": "eba167c43bd17664aa3694bb508abace09019103d0f78aaf6e36524c5ccadb17",
       "3-3-a-flag-dropped-from-a-unit-that-is-written": "f594b8ed679449cb5e263b7ad2367341536aefde383902b5f64b0c19b6d87d64",
       "3-4-the-class-and-its-detail": "004bdabae2c62d2f2baea6101e9a924af5520b07a74219dc1c8e1ab20522c23f",
       "3-5-a-scope-reads-a-planned-claim-as-a-claim": "b2df11bc1366cb8f60774456801dacc6acdbf4c485ee869f94854da71f574ab8",
-      "3-6-documentation": "7be4e7c73f827acb015602082d9cd8e5c3f2c427683221b4b7089c2e3c97bd5d",
-      "3-7-tests": "0bf296db72621637497238e83b779b2c64899e685f4e8a6a79b014509699aa08",
-      "3-behavior": "8091aff460d010f731bae26bb4cf71da9155ceab44e15e5e8b58ae582427b707",
+      "3-6-documentation": "a5a6a59e0d29b811cd714bac7e18b6ad00669fe139d07bdad9ace89f9e0fdbf8",
+      "3-7-tests": "9be9deadddba9726348e8d1682afac3f72328733e4675e5b32168e874b537004",
+      "3-behavior": "eb19e44061444bf89f3add926262fc1d4554dee18964c83ac4b8855de055449e",
       "4-out-of-scope": "b3a572c0c77d0965527d977ed8c9dd4fc4a0865b87078e455aa2bf712557b4b0",
       "5-resolved-decisions": "2ecb495f0aa494f04f9d4b76650326a502de33bb80f7d074837a878134f3b0c9",
-      "verification": "7580b153e6ace178927724479367872843c551b3fe73be58838f37550315af6e"
+      "verification": "312dfb1b2d3dcd5f129dcf393362ada66958349749cf0e7a8db3dfc5b806cdb8"
     },
     "sectionHeadings": [
       "219: Writing planned territory is not an authority change",
@@ -239,6 +239,6 @@
     "summary": "A spec can already claim a path that does not exist: spec 063's `planned: true`, bounded at completion by spec 130. What it cannot do is be implemented without an authority change. `delta` classes every file written under the planned unit as `authority`, because the base index holds no owner for it, and classes the spec's own `spec.md` as `authority` when the flag is dropped, which `lint` requires once the unit resolves. A consumer that refuses to accept an authority change on a candidate's own suite therefore refuses every implementation of ratified, planned territory. This spec adds one `delta` class, `fulfilled`, for exactly those two changes, proven against the merge base's own declaration, and lets `scope evaluate` read a planned claim as a claim. The flag, its collisions, its lint codes and every gate verdict are unchanged.\n",
     "title": "Writing planned territory is not an authority change"
   },
-  "shardHash": "1fa0252d68409a1e8c3105d709a4dc6abe88c324abe3193c59ce3f2022724e6e",
+  "shardHash": "55e8426dd5b736ed4b93150e949981b384a71e951a2ac9c69f753c57d14be75d",
   "specVersion": "1.11.0"
 }
