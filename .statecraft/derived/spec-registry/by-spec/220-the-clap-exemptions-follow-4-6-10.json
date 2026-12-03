@@ -27,13 +27,13 @@
     ],
     "risk": "low",
     "sectionDigests": {
-      "1-purpose": "608866e58392c83293a43cc5d884a18fefa92d6fb725c5eace2d786b70c818b9",
+      "1-purpose": "4e22b16b0d5ad445129de5993a1796c18201b303db9a21303673ea5ca0064aa1",
       "2-territory": "fd76a757bc309adfdc1ef4d71bd26029f20d60719b8e5364a06674c97eeb1c29",
-      "220-the-clap-exemptions-follow-4-6-10": "d2abfa36a35a3160b8f90c7cfe30afcf24bbdfa73568e4d1e3c07d6717ed75da",
+      "220-the-clap-exemptions-follow-4-6-10": "d58220b9f6fb3099fc9e6610d9d76a2260b1e3cd877fbcc57280bc94a1115ef2",
       "3-1-the-exemptions-follow-the-version": "9730c01f2dc05fc33e9cfbd5bc4708da63f2f259e7e26d6866024328605f2a42",
       "3-behavior": "7c499adcabccbd44105450a74e40b780280428317efdbb1f36c8c417043601b1",
       "4-out-of-scope": "8cd10cd4306701e8bf66e9c563bff80df44fbd081c6fcdb6be45c1bd89aff0de",
-      "5-resolved-decisions": "be57ed7a7c7db6004c0fd798a6cb16ddb61808ddda213e5cdf3fb1fc37c2cea9",
+      "5-resolved-decisions": "b11efc64a93003a49da3606408de5cd8809894b1082cb6e2f68519c6fccb8e54",
       "verification": "ad6cab57a36d77786efef97ed8088be4762c02cac74fca6a5c59155fe185e70f"
     },
     "sectionHeadings": [
@@ -48,9 +48,9 @@
     ],
     "specPath": "specs/220-the-clap-exemptions-follow-4-6-10/spec.md",
     "status": "draft",
-    "summary": "Dependabot's cargo group (#552) moves `clap` and `clap_builder` to 4.6.10. `cargo vet --locked` refuses both, because their exemptions name 4.6.9 and 4.6.7, so the required `supply-chain` job fails. This spec moves the two exemptions to the locked version at unchanged criteria, as specs 212, 213 and 215 did. Its acceptance asserts that the lock and each exemption agree, not the literal version.\n",
+    "summary": "Dependabot's cargo group (#552) moves `clap` from 4.6.9 and `clap_builder` from 4.6.7 to 4.6.10. `cargo vet --locked` refuses both, because their exemptions name the old versions, so the required `supply-chain` job fails. This spec moves the two exemptions to the locked version at unchanged criteria, as specs 212, 213 and 215 did. Its acceptance asserts that the lock and each exemption agree, not the literal version.\n",
     "title": "The clap exemptions follow 4.6.10"
   },
-  "shardHash": "ad06ffdd0aea5aa98c6c1aea17aa3b8b2366f0a27fc91f5bfcced16a52c59546",
+  "shardHash": "eaf34c13a9ce8888c3e71842b10bc16cfc28e5dba0c50e4de8d4002548127634",
   "specVersion": "1.11.0"
 }

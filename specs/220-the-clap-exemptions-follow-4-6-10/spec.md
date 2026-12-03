@@ -8,9 +8,9 @@ implementation: complete
 owner: "The spec-spine Authors"
 risk: low
 summary: >
-  Dependabot's cargo group (#552) moves `clap` and `clap_builder` to 4.6.10.
-  `cargo vet --locked` refuses both, because their exemptions name 4.6.9 and
-  4.6.7, so the required `supply-chain` job fails. This spec moves the two
+  Dependabot's cargo group (#552) moves `clap` from 4.6.9 and `clap_builder`
+  from 4.6.7 to 4.6.10. `cargo vet --locked` refuses both, because their
+  exemptions name the old versions, so the required `supply-chain` job fails. This spec moves the two
   exemptions to the locked version at unchanged criteria, as specs 212, 213
   and 215 did. Its acceptance asserts that the lock and each exemption agree,
   not the literal version.
@@ -25,12 +25,11 @@ references:
 
 ## 1. Purpose
 
-#552 moves `clap` and `clap_builder` from 4.6.9 to 4.6.10 in `Cargo.lock`, a
-patch release. Spec 200 pins each `cargo vet` exemption to a version. The
-`clap` exemption named 4.6.9 and the `clap_builder` exemption named 4.6.7
-(4.6.9 was reached through an imported audit), and no imported audit covers
-4.6.10, so `cargo vet --locked` reported both as unvetted and the required
-`supply-chain` job failed.
+#552 moves `clap` from 4.6.9 and `clap_builder` from 4.6.7 to 4.6.10 in
+`Cargo.lock`, patch releases. Spec 200 pins each `cargo vet` exemption to a
+version, and the two exemptions named the old locked versions. No imported
+audit covers 4.6.10, so `cargo vet --locked` reported both as unvetted and the
+required `supply-chain` job failed.
 
 ## 2. Territory
 
@@ -64,9 +63,11 @@ no spec.
 
 **D-3 (2026-12-03): the acceptance asserts agreement, not the version.** As
 in 213 D-3 and 215 D-2, the block holds for any later version: one lock
-entry, one exemption, the two agree, and the criteria are unchanged. The
-`clap_builder` assertion fails on the base this change lands on, where the
-exemption names 4.6.7 and the lock 4.6.9.
+entry, one exemption, the two agree, and the criteria are unchanged. On the
+base, `main` at `6b4cb35b`, lock and exemptions agree, so the block passes
+there as well; what it refuses is the tree Dependabot's commit `0320be96`
+produced, where the lock carries 4.6.10 and the exemptions the old versions.
+On that tree the block fails at command 3, as 213 D-2 records for #537.
 
 ## Verification
 
