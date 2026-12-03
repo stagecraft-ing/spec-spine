@@ -1,0 +1,244 @@
+{
+  "record": {
+    "amends": [
+      "071-a-change-is-classified-under-the-bases-rules",
+      "108-a-work-scope-is-declared"
+    ],
+    "amendsSections": [
+      "3.3",
+      "3.4"
+    ],
+    "created": "2026-12-03",
+    "declaresAcceptance": true,
+    "dependsOn": [
+      "063-planned-territory-is-declared-not-inferred",
+      "071-a-change-is-classified-under-the-bases-rules",
+      "108-a-work-scope-is-declared",
+      "130-a-planned-claim-ends-at-completion",
+      "142-a-relocation-is-proven"
+    ],
+    "extends": [
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/delta.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-types/src/delta.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-cli/src/cmd_delta.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/tests/delta.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-cli/tests/cli.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-types/src/version.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-types/tests/dtos.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "108-a-work-scope-is-declared",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/src/scope.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "108-a-work-scope-is-declared",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-cli/src/cmd_scope.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "108-a-work-scope-is-declared",
+        "unit": {
+          "kind": "file",
+          "path": "crates/spec-spine-core/tests/scope.rs"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "057-the-docs-name-what-adopters-derived",
+        "unit": {
+          "kind": "file",
+          "path": "docs/specify-first.md"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "057-the-docs-name-what-adopters-derived",
+        "unit": {
+          "kind": "file",
+          "path": "docs/schema-versioning.md"
+        }
+      },
+      {
+        "nature": "additive",
+        "spec": "071-a-change-is-classified-under-the-bases-rules",
+        "unit": {
+          "kind": "file",
+          "path": "docs/cli-reference.md"
+        }
+      }
+    ],
+    "id": "219-writing-planned-territory-is-not-an-authority-change",
+    "implementation": "pending",
+    "intent": {
+      "goal": "A spec that declared territory before it was written is implemented by a change whose delta report carries no class a consumer must judge under prior policy for that reason.",
+      "nonGoals": [
+        "a second marker or a lifecycle-inferred claim: `planned: true` is the authored form (3.1)",
+        "deciding how a consumer reads `fulfilled`: the report names it and stops (3.4)",
+        "any change to `compile`, `index`, `lint`, `check`, `couple` or `index coverage`"
+      ]
+    },
+    "kind": "tooling",
+    "obligations": [
+      {
+        "anchor": "3-1-the-authored-form-does-not-change",
+        "id": "R-1",
+        "kind": "requirement",
+        "text": "The only authored form of a claim on a path that does not exist yet is spec 063's `planned: true`; no second marker is added and no lifecycle state admits an unmarked claim."
+      },
+      {
+        "anchor": "3-2-a-path-written-under-a-planned-claim",
+        "id": "R-2",
+        "kind": "requirement",
+        "text": "A path added under a file or directory unit that a live, incomplete spec plans at the merge base, and owned at head by exactly the base's owners and those planners, is classed `fulfilled` and not `authority`."
+      },
+      {
+        "anchor": "3-3-a-flag-dropped-from-a-unit-that-is-written",
+        "id": "R-3",
+        "kind": "requirement",
+        "text": "A `spec.md` whose edges differ from the merge base only by `planned` flags removed from units the head tree resolves is classed `fulfilled` and not `authority`."
+      },
+      {
+        "anchor": "3-4-the-class-and-its-detail",
+        "id": "R-4",
+        "kind": "requirement",
+        "text": "Every `fulfilled` change names the planning specs or the units whose flag was dropped, and `fulfilled` is not a class `priorPolicy` lists."
+      },
+      {
+        "anchor": "3-5-a-scope-reads-a-planned-claim-as-a-claim",
+        "id": "R-5",
+        "kind": "requirement",
+        "text": "A scope evaluation reports the specs that plan a declared path beside its owners, and raises its three findings over owners and planners together."
+      },
+      {
+        "anchor": "3-4-the-class-and-its-detail",
+        "id": "I-1",
+        "kind": "invariant",
+        "text": "No change that is `authority` under spec 071 as amended by spec 142 loses that class except the two changes R-2 and R-3 name, and no change gains it."
+      },
+      {
+        "anchor": "verification",
+        "id": "V-1",
+        "inputs": [
+          "crates/spec-spine-core/tests/delta.rs",
+          "crates/spec-spine-core/tests/scope.rs",
+          "crates/spec-spine-cli/tests/cli.rs",
+          "crates/spec-spine-types/tests/dtos.rs"
+        ],
+        "kind": "verification",
+        "text": "Each rule is asserted with the fulfilled case and with every near case that keeps `authority`: an unmarked claim, a completed spec, a second owner at head, a unit kind with no path, a flag added, and a flag dropped from a unit that does not resolve."
+      }
+    ],
+    "owner": "The spec-spine Authors",
+    "references": [
+      {
+        "role": "section 3: the `planned` flag, its collisions and its two lint codes, all unchanged here",
+        "unit": {
+          "kind": "file",
+          "path": "specs/063-planned-territory-is-declared-not-inferred/spec.md"
+        }
+      },
+      {
+        "role": "section 3.1: the flag holds a claim open only until `implementation: complete`",
+        "unit": {
+          "kind": "file",
+          "path": "specs/130-a-planned-claim-ends-at-completion/spec.md"
+        }
+      }
+    ],
+    "risk": "high",
+    "sectionDigests": {
+      "1-purpose": "e45308b1852ea112cae2774e280ec872b8b104b3f86e37c4ca5a6f8fdb3ebacb",
+      "2-territory": "162d9651ca51ae471607841847268641886851880f7221668bf365661a5b9cdd",
+      "219-writing-planned-territory-is-not-an-authority-change": "522f54c526d4699950223ec02fcb6783ee8c9651d9627cf16201b5d47aaa08a0",
+      "3-1-the-authored-form-does-not-change": "ed2a329bcb0f6c11cd7579c8f8c9447de2b1addfd4da99b4df5b18f835bc1cf7",
+      "3-2-a-path-written-under-a-planned-claim": "eba167c43bd17664aa3694bb508abace09019103d0f78aaf6e36524c5ccadb17",
+      "3-3-a-flag-dropped-from-a-unit-that-is-written": "f594b8ed679449cb5e263b7ad2367341536aefde383902b5f64b0c19b6d87d64",
+      "3-4-the-class-and-its-detail": "004bdabae2c62d2f2baea6101e9a924af5520b07a74219dc1c8e1ab20522c23f",
+      "3-5-a-scope-reads-a-planned-claim-as-a-claim": "b2df11bc1366cb8f60774456801dacc6acdbf4c485ee869f94854da71f574ab8",
+      "3-6-documentation": "a5a6a59e0d29b811cd714bac7e18b6ad00669fe139d07bdad9ace89f9e0fdbf8",
+      "3-7-tests": "9be9deadddba9726348e8d1682afac3f72328733e4675e5b32168e874b537004",
+      "3-behavior": "eb19e44061444bf89f3add926262fc1d4554dee18964c83ac4b8855de055449e",
+      "4-out-of-scope": "b3a572c0c77d0965527d977ed8c9dd4fc4a0865b87078e455aa2bf712557b4b0",
+      "5-resolved-decisions": "2ecb495f0aa494f04f9d4b76650326a502de33bb80f7d074837a878134f3b0c9",
+      "verification": "312dfb1b2d3dcd5f129dcf393362ada66958349749cf0e7a8db3dfc5b806cdb8"
+    },
+    "sectionHeadings": [
+      "219: Writing planned territory is not an authority change",
+      "1. Purpose",
+      "2. Territory",
+      "3. Behavior",
+      "3.1 The authored form does not change",
+      "3.2 A path written under a planned claim",
+      "3.3 A flag dropped from a unit that is written",
+      "3.4 The class and its detail",
+      "3.5 A scope reads a planned claim as a claim",
+      "3.6 Documentation",
+      "3.7 Tests",
+      "4. Out of scope",
+      "5. Resolved decisions",
+      "Verification"
+    ],
+    "specPath": "specs/219-writing-planned-territory-is-not-an-authority-change/spec.md",
+    "status": "draft",
+    "summary": "A spec can already claim a path that does not exist: spec 063's `planned: true`, bounded at completion by spec 130. What it cannot do is be implemented without an authority change. `delta` classes every file written under the planned unit as `authority`, because the base index holds no owner for it, and classes the spec's own `spec.md` as `authority` when the flag is dropped, which `lint` requires once the unit resolves. A consumer that refuses to accept an authority change on a candidate's own suite therefore refuses every implementation of ratified, planned territory. This spec adds one `delta` class, `fulfilled`, for exactly those two changes, proven against the merge base's own declaration, and lets `scope evaluate` read a planned claim as a claim. The flag, its collisions, its lint codes and every gate verdict are unchanged.\n",
+    "title": "Writing planned territory is not an authority change"
+  },
+  "shardHash": "55e8426dd5b736ed4b93150e949981b384a71e951a2ac9c69f753c57d14be75d",
+  "specVersion": "1.11.0"
+}
